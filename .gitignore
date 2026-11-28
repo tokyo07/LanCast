@@ -39,3 +39,12 @@ hub/.session-secret
 
 # Metadatos de macOS en discos exFAT/externos
 ._*
+
+# Documentos internos: notas de trabajo, planes de publicación y trámites
+# con tiendas. Quedan solo en la computadora del autor; en GitHub va el
+# código abierto, los README y los instaladores.
+CLAUDE.md
+.claude/
+docs/ARQUITECTURA.md
+docs/amazon-revisor.md
+privado/

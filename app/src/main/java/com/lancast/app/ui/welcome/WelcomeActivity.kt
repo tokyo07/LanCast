@@ -8,6 +8,7 @@ import android.widget.ImageView
 import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
 import com.lancast.app.R
+import com.lancast.app.ui.demo.DemoActivity
 import com.lancast.app.ui.setup.SetupActivity
 
 /**
@@ -18,7 +19,7 @@ import com.lancast.app.ui.setup.SetupActivity
  *     al vincular muestra el paso 3 (cómo subir videos).
  *
  * "Ya tengo LanCast Hub" salta directo al código: es el caso de la segunda
- * TV de la misma casa o negocio.
+ * TV de la misma casa o negocio. "Ver demostración" abre DemoActivity.
  */
 class WelcomeActivity : ComponentActivity() {
 
@@ -34,6 +35,11 @@ class WelcomeActivity : ComponentActivity() {
 
         findViewById<Button>(R.id.startButton).setOnClickListener { showDownload() }
         findViewById<Button>(R.id.haveHubButton).setOnClickListener { openPairing() }
+        // Video de muestra sin Hub: para el revisor de Amazon y para curiosos.
+        findViewById<Button>(R.id.demoButton).setOnClickListener {
+            startActivity(Intent(this, DemoActivity::class.java))
+            overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out)
+        }
         findViewById<Button>(R.id.nextButton).setOnClickListener { openPairing() }
         findViewById<Button>(R.id.backButton).setOnClickListener { showIntro() }
 

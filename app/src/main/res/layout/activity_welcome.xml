@@ -212,6 +212,14 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="16dp"
                 android:text="@string/welcome_have_hub" />
+
+            <Button
+                android:id="@+id/demoButton"
+                style="@style/LanCast.Button.Secondary"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:text="@string/welcome_demo" />
         </LinearLayout>
     </LinearLayout>
 

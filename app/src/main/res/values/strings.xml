@@ -43,6 +43,11 @@
     <string name="welcome_step3_desc">Elige qué se ve en cada TV. Se reproducen solos.</string>
     <string name="welcome_start">Empezar</string>
     <string name="welcome_have_hub">Ya tengo LanCast Hub</string>
+    <string name="welcome_demo">Ver demostración</string>
+
+    <!-- Modo demostración (DemoActivity) -->
+    <string name="demo_badge">Demostración</string>
+    <string name="demo_hint">Así se verán tus videos en esta TV, en bucle y a pantalla completa.\nPulsa Atrás en el control remoto para volver.</string>
 
     <string name="download_eyebrow">Paso 1 de 3</string>
     <string name="download_title">Instala LanCast Hub en tu computadora</string>
