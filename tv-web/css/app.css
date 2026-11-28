@@ -1,0 +1,248 @@
+/*
+ * LanCast para TVs Samsung (Tizen) y LG (webOS). Diseñado sobre 1920x1080:
+ * 1rem = 1/120 del ancho de la pantalla (16 px a 1920), así se ve igual en
+ * TVs que usan un viewport de 1280 o de 1920.
+ * Colores: los mismos de app/src/main/res/values/colors.xml.
+ */
+html {
+  font-size: 0.8333vw; /* 100vw / 120 */
+}
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0B1220;
+  color: #F8FAFC;
+  font-family: "SamsungOne", "LG Smart UI", "Roboto", "Helvetica Neue", Arial, sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: none;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+.screen {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  display: none;
+}
+.screen.active { display: block; }
+
+/* ---------- Reproductor ---------- */
+.player { background: #000; }
+.player video {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  background: #000;
+  object-fit: contain;
+}
+.empty-state {
+  position: absolute;
+  left: 10%; right: 10%; top: 50%;
+  -webkit-transform: translateY(-50%);
+  transform: translateY(-50%);
+  text-align: center;
+  font-size: 2rem;
+  line-height: 1.5;
+  color: #CBD5E1;
+  white-space: pre-line;
+}
+.options-hint {
+  position: absolute;
+  left: 50%; bottom: 4rem;
+  -webkit-transform: translateX(-50%);
+  transform: translateX(-50%);
+  max-width: 80%;
+  padding: 1rem 2rem;
+  border-radius: 1.5rem;
+  background: rgba(19, 28, 49, 0.92);
+  border: 0.125rem solid #273449;
+  color: #F8FAFC;
+  font-size: 1.5rem;
+  text-align: center;
+  -webkit-transition: opacity 0.3s;
+  transition: opacity 0.3s;
+}
+
+/* ---------- Animación de inicio ---------- */
+.splash {
+  z-index: 50;
+  background: #0B1220;
+  background: linear-gradient(135deg, #151A3D 0%, #0E1630 50%, #0B1220 100%);
+  text-align: center;
+  -webkit-transition: opacity 0.4s;
+  transition: opacity 0.4s;
+}
+.splash.active { display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; -webkit-justify-content: center; justify-content: center; -webkit-align-items: center; align-items: center; }
+.splash-icon {
+  width: 8rem; height: 8rem;
+  border-radius: 1.75rem;
+  opacity: 0;
+  -webkit-transform: scale(0.6);
+  transform: scale(0.6);
+}
+.splash-name {
+  margin-top: 1.25rem;
+  font-size: 3.5rem;
+  font-weight: bold;
+  letter-spacing: 0.04em;
+  opacity: 0;
+  -webkit-transform: translateY(1.1rem);
+  transform: translateY(1.1rem);
+}
+.splash-tagline { margin-top: 0.4rem; font-size: 1.4rem; color: #94A3B8; opacity: 0; }
+.splash.play .splash-icon { -webkit-animation: pop 0.55s cubic-bezier(.34,1.56,.64,1) forwards; animation: pop 0.55s cubic-bezier(.34,1.56,.64,1) forwards; }
+.splash.play .splash-name { -webkit-animation: rise 0.45s ease-out 0.25s forwards; animation: rise 0.45s ease-out 0.25s forwards; }
+.splash.play .splash-tagline { -webkit-animation: fade 0.45s ease-out 0.5s forwards; animation: fade 0.45s ease-out 0.5s forwards; }
+.splash.out { opacity: 0; }
+@-webkit-keyframes pop { to { opacity: 1; -webkit-transform: scale(1); } }
+@keyframes pop { to { opacity: 1; transform: scale(1); } }
+@-webkit-keyframes rise { to { opacity: 1; -webkit-transform: translateY(0); } }
+@keyframes rise { to { opacity: 1; transform: translateY(0); } }
+@-webkit-keyframes fade { to { opacity: 1; } }
+@keyframes fade { to { opacity: 1; } }
+
+/* ---------- Páginas (bienvenida, vinculación, opciones) ---------- */
+.page {
+  z-index: 10;
+  background: #0B1220;
+  background: linear-gradient(135deg, #151A3D 0%, #0E1630 50%, #0B1220 100%);
+}
+.page.active { -webkit-animation: reveal 0.3s ease-out; animation: reveal 0.3s ease-out; }
+@-webkit-keyframes reveal { from { opacity: 0; -webkit-transform: translateY(1rem); } to { opacity: 1; -webkit-transform: translateY(0); } }
+@keyframes reveal { from { opacity: 0; transform: translateY(1rem); } to { opacity: 1; transform: translateY(0); } }
+
+/* Margen de seguridad: algunas TVs recortan los bordes (overscan). */
+.page-inner { position: absolute; top: 6rem; left: 8rem; right: 8rem; bottom: 5rem; }
+.page-inner.center { text-align: center; }
+.two-cols { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; }
+.two-cols .col { -webkit-flex: 1; flex: 1; }
+.two-cols .col + .col { margin-left: 5rem; }
+.qr-col, .code-col { text-align: center; }
+
+.eyebrow { color: #38BDF8; font-size: 1.4rem; font-weight: bold; letter-spacing: 0.12em; text-transform: uppercase; }
+h1 { margin: 0.75rem 0 1.25rem; font-size: 3.6rem; line-height: 1.15; }
+h3 { margin: 1rem 0 0.4rem; font-size: 1.8rem; }
+.subtitle { font-size: 1.8rem; line-height: 1.45; color: #CBD5E1; max-width: 70rem; margin: 0 auto 2rem 0; }
+.center .subtitle { margin-left: auto; margin-right: auto; }
+.body { font-size: 1.6rem; line-height: 1.6; color: #CBD5E1; }
+.list { padding-left: 2rem; }
+.note, .caption { font-size: 1.35rem; color: #94A3B8; margin-top: 1rem; }
+.steps-text { white-space: pre-line; text-align: left; display: inline-block; }
+
+.steps { display: -webkit-flex; display: flex; margin: 2.5rem 0; }
+.step-card {
+  -webkit-flex: 1; flex: 1;
+  padding: 2rem;
+  border-radius: 1.5rem;
+  background: #131C31;
+  border: 0.125rem solid #273449;
+}
+.step-card + .step-card { margin-left: 2rem; }
+.step-card p { margin: 0; font-size: 1.4rem; line-height: 1.45; color: #94A3B8; }
+.step-badge {
+  display: inline-block;
+  width: 3rem; height: 3rem; line-height: 3rem;
+  border-radius: 50%;
+  text-align: center;
+  font-weight: bold; font-size: 1.5rem;
+  background: linear-gradient(135deg, #38BDF8, #6366F1);
+}
+
+.pill {
+  display: inline-block;
+  padding: 0.6rem 1.6rem;
+  border-radius: 2rem;
+  background: #1E293B;
+  border: 0.125rem solid #273449;
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #F8FAFC;
+}
+.qr-frame { display: inline-block; padding: 1.5rem; border-radius: 1.5rem; background: #FFF; }
+.qr-frame img { display: block; width: 17rem; height: 17rem; }
+
+.pair-code {
+  font-size: 8.5rem;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  color: #F8FAFC;
+  padding: 2rem 3rem;
+  border-radius: 2rem;
+  background: #131C31;
+  border: 0.2rem solid #38BDF8;
+  display: inline-block;
+}
+.pair-status { margin-top: 2rem; font-size: 1.6rem; line-height: 1.5; color: #CBD5E1; }
+
+.success-badge {
+  display: inline-block;
+  width: 7rem; height: 7rem; line-height: 7rem;
+  border-radius: 50%;
+  font-size: 4rem;
+  color: #0B1220;
+  background: #4ADE80;
+  -webkit-animation: pop 0.45s cubic-bezier(.34,1.56,.64,1) both;
+  animation: pop 0.45s cubic-bezier(.34,1.56,.64,1) both;
+}
+
+/* ---------- Botones (el foco del control remoto tiene que verse de lejos) ---------- */
+.buttons { margin-top: 2.5rem; }
+.btn {
+  font: inherit;
+  font-size: 1.6rem;
+  font-weight: bold;
+  padding: 1.1rem 2.4rem;
+  margin: 0 1.2rem 1rem 0;
+  border-radius: 1rem;
+  border: 0.2rem solid transparent;
+  outline: none;
+  color: #F8FAFC;
+  background: #1E293B;
+  -webkit-transition: -webkit-transform 0.12s, background 0.12s;
+  transition: transform 0.12s, background 0.12s;
+}
+.btn.primary { background: #1E293B; border-color: #38BDF8; }
+.btn.danger { color: #FCA5A5; }
+.btn.focused, .key.focused {
+  background: #38BDF8;
+  color: #0B1220;
+  border-color: #F8FAFC;
+  -webkit-transform: scale(1.06);
+  transform: scale(1.06);
+  box-shadow: 0 0 2rem rgba(56, 189, 248, 0.45);
+}
+.btn.danger.focused { background: #F87171; }
+
+/* ---------- IP manual ---------- */
+.ip-value {
+  display: inline-block;
+  min-width: 30rem;
+  min-height: 5.5rem;
+  padding: 1rem 2rem;
+  border-radius: 1rem;
+  background: #131C31;
+  border: 0.2rem solid #38BDF8;
+  font-size: 3rem;
+  font-weight: bold;
+  letter-spacing: 0.06em;
+}
+.ip-error { margin-top: 1rem; font-size: 1.4rem; color: #FCA5A5; }
+.keypad { width: 27rem; margin: 2rem auto 0; }
+.key {
+  font: inherit;
+  width: 8rem; height: 4.6rem;
+  margin: 0.25rem;
+  font-size: 2rem;
+  font-weight: bold;
+  border-radius: 0.8rem;
+  border: 0.2rem solid #273449;
+  outline: none;
+  color: #F8FAFC;
+  background: #1E293B;
+}
+#ip .buttons { margin-top: 1.5rem; }

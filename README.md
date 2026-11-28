@@ -11,6 +11,8 @@ Desde tu computadora, por tu propia red Wi-Fi. Sin cables, sin nube y sin conoci
 [![Descargar para Mac (Apple M1–M4)](https://img.shields.io/badge/Mac-Chip_Apple_(M1–M4)-4F46E5?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/tokyo07/LanCast/releases/latest/download/LanCast-Hub-Mac-arm64.dmg)
 [![Descargar para Mac (Intel)](https://img.shields.io/badge/Mac-Intel-334155?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/tokyo07/LanCast/releases/latest/download/LanCast-Hub-Mac-x64.dmg)
 
+**App para la TV:** [![App de TV (APK)](https://img.shields.io/badge/Android_TV_·_Fire_TV-APK-16A34A?style=for-the-badge&logo=android&logoColor=white)](#instalar-la-app-en-la-tv)
+
 <sub>Gratis y de código abierto · [Todas las versiones](https://github.com/tokyo07/LanCast/releases)</sub>
 
 </div>
@@ -24,7 +26,7 @@ LanCast tiene dos partes:
 | | Dónde se instala | Para qué sirve |
 |---|---|---|
 | **LanCast Hub** | Tu computadora (Windows o Mac) | Guardas tus videos y eliges qué se ve en cada TV, desde un panel en el navegador. |
-| **LanCast** (app de TV) | Fire TV, desde la Amazon Appstore | Reproduce en bucle, a pantalla completa, los videos que le asignes. |
+| **LanCast** (app de TV) | Fire TV, Android TV y Google TV | Reproduce en bucle, a pantalla completa, los videos que le asignes. |
 
 Ideal para menús de restaurantes, promociones en tiendas, salas de espera,
 vitrinas o simplemente tus videos en casa.
@@ -33,6 +35,37 @@ vitrinas o simplemente tus videos en casa.
 - **Sin cuentas ni suscripciones.**
 - **Las TVs siguen reproduciendo aunque apagues la computadora:** guardan los videos.
 - **Varias TVs a la vez,** cada una con sus propios videos.
+
+## Instalar la app en la TV
+
+| Tu TV | Cómo instalar LanCast |
+|---|---|
+| **Amazon Fire TV** (Fire TV Stick, Fire TV Cube, TVs con Fire TV) | Amazon Appstore *(próximamente)*. Mientras tanto, con el APK (abajo). |
+| **Android TV / Google TV** (Sony, TCL, Hisense, Philips, Xiaomi, Chromecast con Google TV…) | Con el APK (abajo). |
+| **Samsung (Tizen) y LG (webOS)** | Todavía no hay versión. Conecta a la TV un Fire TV Stick o un Chromecast con Google TV (puerto HDMI) e instala LanCast ahí. |
+
+### Instalar el APK
+
+El APK es la app de TV, firmada por el autor:
+[`LanCast-TV.apk`](https://github.com/tokyo07/LanCast/releases/latest/download/LanCast-TV.apk)
+
+1. En la TV, instala la app gratuita **Downloader** (de AFTVnews) desde la
+   tienda de tu TV (Amazon Appstore o Google Play).
+2. Permite instalar apps de origen desconocido:
+   - **Fire TV:** *Configuración → Mi Fire TV → Opciones para desarrolladores →
+     Instalar apps desconocidas → Downloader → Activado.* (Si no ves
+     *Opciones para desarrolladores*: *Mi Fire TV → Acerca de*, pulsa 7 veces
+     sobre el nombre del dispositivo.)
+   - **Android TV / Google TV:** *Configuración → Privacidad / Seguridad →
+     Apps de origen desconocido → Downloader → Permitir.*
+3. Abre Downloader, escribe esta dirección y pulsa **Go**:
+   ```
+   github.com/tokyo07/LanCast/releases/latest/download/LanCast-TV.apk
+   ```
+4. Pulsa **Instalar** y luego **Abrir**. LanCast te guía desde ahí.
+
+> Si más adelante instalas LanCast desde la Amazon Appstore, desinstala
+> primero la versión del APK (las dos no se pueden actualizar entre sí).
 
 ## Empieza en 3 pasos
 
@@ -195,7 +228,7 @@ flowchart LR
 ```bash
 # App de TV (JDK 17+ y Android SDK 34)
 ./gradlew :app:assembleDebug          # APK de prueba
-./gradlew :app:assembleRelease        # APK firmado (lee keystore.properties, fuera de git)
+./gradlew :app:assembleRelease        # APK firmado (lee keystore.properties y la llave, fuera de git)
 
 # Hub
 cd hub && npm ci

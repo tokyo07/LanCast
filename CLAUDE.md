@@ -38,6 +38,15 @@ compartir marca, paquete ni servicio mDNS con ese proyecto.
   busca solo su Hub y se desvincula sola (vuelve al código) únicamente si
   *su* Hub responde 404 para su pantalla; Hub apagado o error de red = "no
   sé", nunca desvincular. Ver `ScreenConfigResult` en `ConfigRepository.kt`.
+- **Distribución de la app de TV:** Amazon Appstore (Fire TV, gratis) y el
+  APK firmado en GitHub Releases como `LanCast-TV.apk` (Android TV / Google
+  TV, sin pagar Google Play). Samsung (Tizen) y LG (webOS): app web aparte
+  en `tv-web/` (`.wgt` / `.ipk`), sin mDNS: busca el Hub barriendo su subred
+  con `GET /api/hub` o por IP escrita; el Hub tiene CORS solo en las rutas
+  públicas de las TVs. Ver `tv-web/README.md`.
+- **Llave de firma:** `lancast-release.jks` + `keystore.properties` en la
+  raíz, fuera de git. Firma TODAS las versiones: si se pierde, no se puede
+  actualizar la app instalada. Nunca regenerarla ni subirla.
 - **Primera cuenta desde el navegador** (`/setup`), solo desde la propia PC
   del Hub (loopback). `npm run crear-admin` queda como alternativa técnica.
 - **Textos de cara al usuario en español neutro (tú)**, no voseo. Parte del
@@ -60,6 +69,8 @@ compartir marca, paquete ni servicio mDNS con ese proyecto.
   sistema, registro en `<datos>/logs/hub.log`); `electron-builder.config.js`
   + `desktop/build/installer.nsh` = instaladores (`npm run dist`,
   `npm run dist:mac`).
+- `tv-web/` — app de TV para Samsung/LG (HTML5 + JS en ES5, sin librerías).
+  Probada solo en el navegador (simulación); falta emulador y TV real.
 - `store-assets/`, `tools/make_icons.py` — ícono/banner (tipografía Aileron
   de Pillow, de dominio público; no usar fuentes del sistema de macOS).
 

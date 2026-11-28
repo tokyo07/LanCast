@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Manifiesto de la app para TVs Samsung (Tizen). Ver README.md.
+  El paquete (LanCastTV1) y el id no se pueden cambiar después de publicar
+  en Samsung Seller Office: las actualizaciones tienen que usar los mismos.
+-->
+<widget xmlns="http://www.w3.org/ns/widgets" xmlns:tizen="http://tizen.org/ns/widgets"
+        id="https://github.com/tokyo07/LanCast" version="1.0.0" viewmodes="maximized">
+    <tizen:application id="LanCastTV1.LanCast" package="LanCastTV1" required_version="3.0"/>
+    <tizen:profile name="tv-samsung"/>
+    <content src="index.html"/>
+    <name>LanCast</name>
+    <description>Muestra en bucle los videos que envías desde LanCast Hub, el programa gratuito para tu computadora, por tu propia red Wi-Fi.</description>
+    <author href="https://github.com/tokyo07/LanCast">LanCast</author>
+    <license href="https://opensource.org/licenses/MIT">MIT</license>
+    <icon src="img/tizen-icon-512x423.png"/>
+    <feature name="http://tizen.org/feature/screen.size.normal.1080.1920"/>
+
+    <!-- El Hub está en la red local con una IP que no se conoce de antemano. -->
+    <access origin="*" subdomains="true"/>
+
+    <tizen:privilege name="http://tizen.org/privilege/internet"/>
+    <!-- Teclas numéricas del control (para escribir la IP del Hub). -->
+    <tizen:privilege name="http://tizen.org/privilege/tv.inputdevice"/>
+    <!-- webapis.network.getIp(): IP de la TV, para buscar el Hub en su subred. -->
+    <tizen:privilege name="http://developer.samsung.com/privilege/network.public"/>
+    <!-- webapis.productinfo: modelo de la TV, que el panel muestra al vincular. -->
+    <tizen:privilege name="http://developer.samsung.com/privilege/productinfo"/>
+
+    <tizen:setting screen-orientation="landscape" context-menu="disable" background-support="disable"
+                   encryption="disable" install-location="auto" hwkey-event="enable"/>
+</widget>

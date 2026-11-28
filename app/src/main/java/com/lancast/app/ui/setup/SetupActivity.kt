@@ -23,6 +23,7 @@ import com.lancast.app.config.PairingClient
 import com.lancast.app.config.PollingManager
 import com.lancast.app.config.ScreenIdentityStore
 import com.lancast.app.ui.player.PlayerActivity
+import com.lancast.app.util.AppRestarter
 import com.lancast.app.ui.welcome.WelcomeActivity
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -101,6 +102,7 @@ class SetupActivity : ComponentActivity() {
             render()
         }
         findViewById<Button>(R.id.doneButton).setOnClickListener { finish() }
+        findViewById<Button>(R.id.restartButton).setOnClickListener { AppRestarter.restart(this) }
         findViewById<Button>(R.id.successOkButton).setOnClickListener { goToPlayer() }
         // Volver al paso 1 (QR para descargar el Hub). Si la bienvenida está
         // debajo, se reutiliza en vez de apilar otra.
@@ -162,7 +164,14 @@ class SetupActivity : ComponentActivity() {
         val token = identityStore.getOrCreatePairingToken()
         val deviceName = "${Build.MANUFACTURER} ${Build.MODEL}".trim().take(60)
         while (true) {
-            if (!identityStore.getScreenId().isNullOrBlank()) return // ya vinculada: nada que hacer
+            // Ya vinculada: esperar sin salir del bucle. Si alguien pulsa
+            // "Desvincular" en esta misma pantalla, el código nuevo empieza
+            // a anunciarse solo (antes el bucle terminaba y quedaba en
+            // "Buscando…" para siempre).
+            if (!identityStore.getScreenId().isNullOrBlank()) {
+                delay(1_000)
+                continue
+            }
 
             val baseUrl = cachedBaseUrl ?: HubDiscovery(this).resolveHubBaseUrl(identityStore)
             if (baseUrl == null) {
@@ -181,7 +190,6 @@ class SetupActivity : ComponentActivity() {
                     PollingManager(this).triggerImmediatePoll()
                     justPaired = true
                     render()
-                    return
                 }
                 is PairResult.Conflict -> {
                     pairingCode = ScreenIdentityStore.newPairingCode()

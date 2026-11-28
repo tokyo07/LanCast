@@ -15,6 +15,10 @@ import android.view.WindowManager
 import android.widget.TextView
 import androidx.activity.ComponentActivity
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import androidx.media3.common.Player
 import androidx.media3.common.Timeline
 import androidx.core.view.WindowCompat
@@ -102,6 +106,7 @@ class PlayerActivity : ComponentActivity() {
         observeDownloadsAndUpdateQueue()
         startConfigPolling()
         startHubSync()
+        startPlaybackWatchdog()
 
         // Animación de inicio y, la primera vez (sin screen_id), la
         // bienvenida con los pasos en vez de una pantalla negra. Solo al crear
@@ -148,6 +153,74 @@ class PlayerActivity : ComponentActivity() {
                 if (!isFinishing && !isDestroyed) onFinished()
             }
             .start()
+    }
+
+    /**
+     * Red de seguridad contra la "pantalla negra": cada 15 s compara lo que
+     * hay descargado en disco con lo que está sonando. Si hay videos
+     * descargados pero el reproductor está detenido, con error o con la cola
+     * vacía (dos chequeos seguidos, para no confundirlo con el instante en
+     * que se cambia de video), o si falta en la cola un video que ya está
+     * en disco, rearma la lista desde cero: lo mismo que hacía reiniciar la
+     * TV, pero solo.
+     */
+    private val hideHintRunnable = Runnable {
+        findViewById<View>(R.id.optionsHintText).animate().alpha(0f).setDuration(300)
+            .withEndAction { findViewById<View>(R.id.optionsHintText).visibility = View.GONE }.start()
+    }
+
+    /** Pulsación corta de OK con la TV vinculada: explica cómo abrir las opciones (5 s). */
+    private fun showOptionsHint() {
+        val hint = findViewById<View>(R.id.optionsHintText)
+        longPressHandler.removeCallbacks(hideHintRunnable)
+        hint.animate().cancel()
+        hint.alpha = 0f
+        hint.visibility = View.VISIBLE
+        hint.animate().alpha(1f).setDuration(250).start()
+        longPressHandler.postDelayed(hideHintRunnable, 5_000)
+    }
+
+    private val requeueAttempts = mutableMapOf<String, Int>()
+
+    private fun startPlaybackWatchdog() {
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                var stalledChecks = 0
+                while (true) {
+                    delay(WATCHDOG_INTERVAL_MS)
+                    if (ScreenIdentityStore(this@PlayerActivity).getScreenId().isNullOrBlank()) continue
+                    val files = mp4sIn(appVideosDir())
+                    if (files.isEmpty()) {
+                        stalledChecks = 0
+                        continue
+                    }
+                    if (playbackController.isStalled()) {
+                        stalledChecks++
+                        if (stalledChecks >= 2) {
+                            Log.w(tag, "Reproductor detenido con ${files.size} video(s) descargado(s): se rearma la lista")
+                            playbackController.loadPlaylist(files)
+                            stalledChecks = 0
+                        }
+                        continue
+                    }
+                    stalledChecks = 0
+                    // Sonando, pero falta un video que ya está en disco (por
+                    // ejemplo, un fallo pasajero lo sacó de la cola): se
+                    // agrega al final sin cortar lo que se ve. Máximo 3
+                    // intentos por video, para no insistir con uno que falla.
+                    val queued = playbackController.queuedFileNames()
+                    files.filter { it.name !in queued }.forEach { file ->
+                        val attempts = requeueAttempts[file.name] ?: 0
+                        if (attempts < MAX_REQUEUE_ATTEMPTS) {
+                            requeueAttempts[file.name] = attempts + 1
+                            Log.w(tag, "${file.name} está descargado pero no en la cola: se vuelve a agregar")
+                            playbackController.addVideoToQueue(file)
+                            playbackController.reorderQueue(PlaylistOrderStore(this@PlayerActivity).getOrder())
+                        }
+                    }
+                }
+            }
+        }
     }
 
     private fun openWelcome() {
@@ -298,8 +371,8 @@ class PlayerActivity : ComponentActivity() {
                     // empezar (es lo que dice el mensaje en pantalla). Con la
                     // TV ya vinculada sigue haciendo falta mantenerlo, para
                     // no abrir la configuración por accidente.
-                    if (!longPressFired && ScreenIdentityStore(this).getScreenId().isNullOrBlank()) {
-                        openWelcome()
+                    if (!longPressFired) {
+                        if (ScreenIdentityStore(this).getScreenId().isNullOrBlank()) openWelcome() else showOptionsHint()
                     }
                     return true
                 }
@@ -315,5 +388,10 @@ class PlayerActivity : ComponentActivity() {
         playbackEventReporter.release()
         playbackController.release()
         super.onDestroy()
+    }
+
+    private companion object {
+        const val WATCHDOG_INTERVAL_MS = 15_000L
+        const val MAX_REQUEUE_ATTEMPTS = 3
     }
 }

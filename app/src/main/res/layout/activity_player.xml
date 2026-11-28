@@ -28,6 +28,25 @@
         android:textSize="22sp"
         android:visibility="gone" />
 
+    <!-- Aviso breve al pulsar OK con la TV vinculada: cómo llegar a las
+         opciones (reiniciar, desvincular). Ver PlayerActivity.showOptionsHint. -->
+    <TextView
+        android:id="@+id/optionsHintText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="48dp"
+        android:background="@drawable/card_step"
+        android:gravity="center"
+        android:paddingLeft="28dp"
+        android:paddingTop="16dp"
+        android:paddingRight="28dp"
+        android:paddingBottom="16dp"
+        android:text="@string/options_hint"
+        android:textColor="@color/lc_text"
+        android:textSize="18sp"
+        android:visibility="gone" />
+
     <!-- Animación de inicio: ícono + nombre, encima de todo. PlayerActivity
          la anima y la retira (ver playSplash). -->
     <LinearLayout

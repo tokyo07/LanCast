@@ -54,18 +54,20 @@ class VideoDownloadWorker(
 
         return when (result) {
             is ContentDownloadResult.Success -> {
+                // El checksum se verifica sobre el .part, ANTES de renombrarlo:
+                // así el reproductor nunca ve un .mp4 que todavía no se
+                // comprobó (o que está por borrarse por no coincidir).
+                val expectedSha256 = inputData.getString(KEY_SHA256)
+                if (expectedSha256 != null && !expectedSha256.equals(ChecksumUtil.sha256Of(partFile), ignoreCase = true)) {
+                    partFile.delete()
+                    return handleChecksumMismatch(videoId)
+                }
                 if (!partFile.renameTo(finalFile)) {
                     Log.e(tag, "No se pudo renombrar $videoId de .part a .mp4, se reintentará")
                     return Result.retry()
                 }
-                val expectedSha256 = inputData.getString(KEY_SHA256)
-                if (expectedSha256 != null && !expectedSha256.equals(ChecksumUtil.sha256Of(finalFile), ignoreCase = true)) {
-                    finalFile.delete()
-                    handleChecksumMismatch(videoId)
-                } else {
-                    Log.i(tag, "$videoId descargado y listo en ${finalFile.absolutePath}")
-                    Result.success(outputData)
-                }
+                Log.i(tag, "$videoId descargado y listo en ${finalFile.absolutePath}")
+                Result.success(outputData)
             }
             is ContentDownloadResult.Failure -> {
                 Log.w(tag, "Falló la descarga de $videoId: ${result.reason} (retryable=${result.retryable})")

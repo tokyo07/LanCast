@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LanCast</title>
+  <link rel="stylesheet" href="css/app.css">
+  <!-- Solo existe dentro de una TV Samsung: en webOS y en el navegador da 404 y no pasa nada. -->
+  <script src="$WEBAPIS/webapis/webapis.js"></script>
+</head>
+<body>
+
+  <!-- Reproductor: siempre debajo de todo, como PlayerActivity en Android. -->
+  <section id="player" class="screen player active">
+    <video id="video" playsinline></video>
+    <div id="empty-state" class="empty-state" hidden></div>
+    <div id="options-hint" class="options-hint" hidden>¿El video no se ve? Mantén presionado OK para ver las opciones y reiniciar LanCast.</div>
+  </section>
+
+  <!-- Animación de inicio -->
+  <section id="splash" class="screen splash">
+    <img id="splash-icon" class="splash-icon" src="img/logo.png" alt="">
+    <div id="splash-name" class="splash-name">LanCast</div>
+    <div id="splash-tagline" class="splash-tagline">Tus videos en todas tus pantallas</div>
+  </section>
+
+  <!-- Bienvenida -->
+  <section id="welcome" class="screen page">
+    <div class="page-inner">
+      <div class="eyebrow">Bienvenido</div>
+      <h1>Convierte esta TV en una pantalla de videos</h1>
+      <p class="subtitle">Envía videos desde tu computadora a tus TVs por tu propia red Wi-Fi. Sin cables ni cuentas en internet.</p>
+      <div class="steps">
+        <div class="step-card"><span class="step-badge">1</span><h3>Instala LanCast Hub</h3><p>El programa gratuito para tu computadora Windows o Mac.</p></div>
+        <div class="step-card"><span class="step-badge">2</span><h3>Vincula esta TV</h3><p>Con un código de 6 números. Sin escribir direcciones.</p></div>
+        <div class="step-card"><span class="step-badge">3</span><h3>Sube tus videos</h3><p>Elige qué se ve en cada TV. Se reproducen solos.</p></div>
+      </div>
+      <div class="buttons">
+        <button class="btn primary focusable" data-action="show-download" data-default>Empezar</button>
+        <button class="btn secondary focusable" data-action="show-pair">Ya tengo LanCast Hub</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Paso 1: descargar el Hub -->
+  <section id="download" class="screen page">
+    <div class="page-inner two-cols">
+      <div class="col">
+        <div class="eyebrow">Paso 1 de 3</div>
+        <h1>Instala LanCast Hub en tu computadora</h1>
+        <p class="body">O escribe esta dirección en el navegador de tu computadora:</p>
+        <div class="pill url-pill">github.com/tokyo07/LanCast</div>
+        <ol class="body list">
+          <li>Descarga el instalador para Windows o Mac.</li>
+          <li>Ábrelo e instálalo. LanCast Hub se abre solo.</li>
+          <li>Crea tu cuenta en la página que aparece.</li>
+        </ol>
+        <p class="note">La computadora y esta TV deben estar conectadas a la misma red Wi-Fi.</p>
+        <div class="buttons">
+          <button class="btn primary focusable" data-action="show-pair" data-default>Ya lo instalé, continuar</button>
+          <button class="btn secondary focusable" data-action="show-welcome">Atrás</button>
+        </div>
+      </div>
+      <div class="col qr-col">
+        <div class="qr-frame"><img src="img/qr-hub.svg" alt="Código QR de github.com/tokyo07/LanCast"></div>
+        <div class="caption">Escanea con la cámara de tu celular</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Paso 2: código de vinculación -->
+  <section id="pair" class="screen page">
+    <div class="page-inner two-cols">
+      <div class="col">
+        <div class="eyebrow">Paso 2 de 3</div>
+        <h1>Vincula esta TV</h1>
+        <ol class="body list">
+          <li>En tu computadora, abre el panel de LanCast Hub.</li>
+          <li>En «Pantallas», escribe un nombre y este código.</li>
+          <li>Pulsa «Agregar pantalla». La TV se configura sola.</li>
+        </ol>
+        <div class="buttons">
+          <button class="btn secondary focusable" data-action="show-download">Aún no tengo LanCast Hub</button>
+          <button class="btn secondary focusable" data-action="open-ip" data-default>Escribir la IP del Hub</button>
+        </div>
+      </div>
+      <div class="col code-col">
+        <div id="pair-code" class="pair-code">000 000</div>
+        <div id="pair-status" class="pair-status">Buscando LanCast Hub en tu red…</div>
+        <div id="pair-hub" class="caption" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Paso 3: vinculada -->
+  <section id="success" class="screen page">
+    <div class="page-inner center">
+      <div id="success-badge" class="success-badge">✓</div>
+      <div class="eyebrow">Paso 3 de 3</div>
+      <h1>¡Listo! Esta TV quedó vinculada</h1>
+      <p id="success-named" class="subtitle"></p>
+      <div id="success-steps" class="body steps-text"></div>
+      <div class="buttons">
+        <button class="btn primary focusable" data-action="go-player" data-default>Entendido</button>
+      </div>
+      <div id="success-countdown" class="caption"></div>
+    </div>
+  </section>
+
+  <!-- Opciones (manteniendo presionado OK con la TV vinculada) -->
+  <section id="options" class="screen page">
+    <div class="page-inner center">
+      <div class="eyebrow">LanCast</div>
+      <h1 id="options-title">Esta TV está vinculada</h1>
+      <p class="subtitle">¿Un video no aparece o la pantalla se ve negra? Pulsa «Reiniciar LanCast». Tus videos y la vinculación se conservan.</p>
+      <div class="buttons">
+        <button class="btn primary focusable" data-action="go-player" data-default>Listo</button>
+        <button class="btn secondary focusable" data-action="restart">Reiniciar LanCast</button>
+        <button class="btn secondary focusable" data-action="open-ip">Cambiar la IP del Hub</button>
+        <button class="btn danger focusable" data-action="unpair">Desvincular</button>
+      </div>
+      <div id="options-info" class="caption"></div>
+    </div>
+  </section>
+
+  <!-- Teclado numérico para la IP del Hub (se maneja con las flechas o con los números del control) -->
+  <section id="ip" class="screen page">
+    <div class="page-inner center">
+      <div class="eyebrow">Configuración avanzada</div>
+      <h1>IP de LanCast Hub</h1>
+      <p class="subtitle">Solo si la TV no encuentra el Hub sola. La IP aparece en el panel de LanCast Hub, en la tarjeta «Pantallas».</p>
+      <div id="ip-value" class="ip-value"></div>
+      <div id="ip-error" class="ip-error" hidden></div>
+      <div class="keypad">
+        <button class="key focusable" data-key="1">1</button><button class="key focusable" data-key="2">2</button><button class="key focusable" data-key="3">3</button>
+        <button class="key focusable" data-key="4">4</button><button class="key focusable" data-key="5" data-default>5</button><button class="key focusable" data-key="6">6</button>
+        <button class="key focusable" data-key="7">7</button><button class="key focusable" data-key="8">8</button><button class="key focusable" data-key="9">9</button>
+        <button class="key focusable" data-key=".">.</button><button class="key focusable" data-key="0">0</button><button class="key focusable" data-key="del">⌫</button>
+      </div>
+      <div class="buttons">
+        <button class="btn primary focusable" data-action="save-ip">Guardar</button>
+        <button class="btn secondary focusable" data-action="clear-ip">Borrar todo</button>
+        <button class="btn secondary focusable" data-action="close-ip">Cancelar</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="js/platform.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/hub.js"></script>
+  <script src="js/videoCache.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/sync.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

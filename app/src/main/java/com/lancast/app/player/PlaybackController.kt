@@ -211,6 +211,21 @@ class PlaybackController(
         }
     }
 
+    /**
+     * true si el reproductor no está mostrando nada aunque debería: cola
+     * vacía, detenido (IDLE/ENDED) o con un error sin resolver. Es la
+     * "pantalla negra" que antes solo se arreglaba reiniciando la TV. Solo
+     * desde el hilo principal.
+     */
+    fun isStalled(): Boolean =
+        exoPlayer.mediaItemCount == 0 ||
+            exoPlayer.playerError != null ||
+            exoPlayer.playbackState == Player.STATE_IDLE ||
+            exoPlayer.playbackState == Player.STATE_ENDED
+
+    /** Nombres de archivo que están hoy en la cola en vivo. Solo desde el hilo principal. */
+    fun queuedFileNames(): Set<String> = queuedVideoNames.toSet()
+
     /** Vacía la cola y detiene la reproducción (la TV se desvinculó). Los archivos no se tocan. */
     fun clearQueue() {
         mainHandler.post {

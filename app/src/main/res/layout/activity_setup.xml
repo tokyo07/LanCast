@@ -253,12 +253,30 @@
                     android:text="@string/pair_done" />
 
                 <Button
+                    android:id="@+id/restartButton"
+                    style="@style/LanCast.Button.Secondary"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="16dp"
+                    android:text="@string/restart_button" />
+
+                <Button
                     android:id="@+id/unpairButton"
                     style="@style/LanCast.Button.Secondary"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/pair_unpair" />
             </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:gravity="center"
+                android:maxWidth="680dp"
+                android:text="@string/restart_hint"
+                android:textColor="@color/lc_text_3"
+                android:textSize="16sp" />
         </LinearLayout>
     </LinearLayout>
 </ScrollView>

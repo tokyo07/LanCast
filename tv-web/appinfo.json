@@ -1,0 +1,16 @@
+{
+    "id": "com.lancast.app",
+    "version": "1.0.0",
+    "vendor": "LanCast",
+    "type": "web",
+    "main": "index.html",
+    "title": "LanCast",
+    "appDescription": "Tus videos en todas tus pantallas",
+    "icon": "img/webos-icon-80.png",
+    "largeIcon": "img/webos-icon-130.png",
+    "splashBackground": "img/webos-splash-1920x1080.png",
+    "bgColor": "#0B1220",
+    "resolution": "1920x1080",
+    "disableBackHistoryAPI": true,
+    "requiredPermissions": []
+}

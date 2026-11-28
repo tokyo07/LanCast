@@ -17,6 +17,7 @@ const connectionHistoryRouter = require('./routes/connectionHistory');
 const { publishHub } = require('./discovery');
 const { attachSync } = require('./sync');
 const { checkDiskSpace } = require('./diskSpace');
+const { getHubId } = require('./hubIdentity');
 
 const FileStore = FileStoreFactory(session);
 const crypto = require('crypto');
@@ -112,6 +113,33 @@ app.use(
 );
 
 // --- Público: lo consultan las TVs, sin login (ver ARQUITECTURA.md sección 5) ---
+
+// CORS solo para las rutas públicas de las TVs. La app web de Samsung/LG
+// (tv-web/) corre desde su propio origen (file://, app://, o localhost en la
+// simulación) y sin estos encabezados el navegador de la TV bloquea las
+// respuestas. Es seguro abrirlo a "*": estas rutas no usan cookies ni sesión
+// (el panel sigue sin CORS, así que ninguna página ajena puede leerlo).
+const TV_PUBLIC_PATHS = ['/api/screens', '/api/pair', '/api/hub', '/files'];
+app.use(TV_PUBLIC_PATHS, (req, res, next) => {
+  res.set('Access-Control-Allow-Origin', '*');
+  res.set('Access-Control-Expose-Headers', 'Content-Length, Content-Range, Accept-Ranges');
+  if (req.method === 'OPTIONS') {
+    res.set('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+    res.set('Access-Control-Allow-Headers', 'Content-Type, Range');
+    // Chrome (Private Network Access) lo pide antes de dejar que una página
+    // hable con una IP de la red local.
+    res.set('Access-Control-Allow-Private-Network', 'true');
+    res.set('Access-Control-Max-Age', '600');
+    return res.sendStatus(204);
+  }
+  next();
+});
+
+// Identificación liviana del Hub: la app web de TV no puede usar mDNS, así
+// que prueba las IPs de su propia subred con esta ruta (ver tv-web/js/hub.js).
+// Solo dice "soy un LanCast Hub" y su hub_id; nada privado.
+app.get('/api/hub', (req, res) => res.json({ app: 'lancast-hub', hub_id: getHubId() }));
+
 app.use('/api/screens', configRouter);
 app.use('/api/pair', pairRouter);
 app.use('/files', express.static(FILES_DIR));

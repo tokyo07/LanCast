@@ -21,7 +21,10 @@
 
     <!-- Reproductor sin contenido (PlayerActivity) -->
     <string name="player_empty_unconfigured">Esta TV todavía no está vinculada.\nPulsa OK en el control remoto para configurarla.</string>
-    <string name="player_empty_waiting">Todo listo. Esperando videos…\nAsigna videos a esta pantalla desde LanCast Hub y aparecerán aquí automáticamente.</string>
+    <string name="player_empty_waiting">Todo listo. Esperando videos…\nAsigna videos a esta pantalla desde LanCast Hub y aparecerán aquí automáticamente.\n\nSi ya los asignaste y no aparecen, mantén presionado OK y elige «Reiniciar LanCast».</string>
+    <string name="options_hint">¿El video no se ve? Mantén presionado OK para ver las opciones y reiniciar LanCast.</string>
+    <string name="restart_button">Reiniciar LanCast</string>
+    <string name="restart_hint">¿Un video no aparece o la pantalla se ve negra? Pulsa «Reiniciar LanCast». Tus videos y la vinculación se conservan.</string>
 
     <!-- Animación de inicio (PlayerActivity) -->
     <string name="splash_tagline">Tus videos en todas tus pantallas</string>
