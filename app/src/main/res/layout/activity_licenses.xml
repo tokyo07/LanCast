@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Privacidad y licencias (ver LicensesActivity): resumen, enlaces a la
+     política y los términos, y los avisos de software de terceros. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_screen"
+    android:orientation="vertical"
+    android:paddingLeft="64dp"
+    android:paddingTop="32dp"
+    android:paddingRight="64dp"
+    android:paddingBottom="24dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/legal_title"
+        android:textColor="@color/lc_text"
+        android:textSize="28sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:lineSpacingExtra="4dp"
+        android:text="@string/legal_summary"
+        android:textColor="@color/lc_text_2"
+        android:textSize="16sp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:lineSpacingExtra="4dp"
+        android:text="@string/legal_links"
+        android:textColor="@color/lc_accent"
+        android:textSize="15sp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="@string/legal_notices_header"
+        android:textColor="@color/lc_text_3"
+        android:textSize="14sp" />
+
+    <!-- Enfocable para desplazarse con arriba/abajo del control remoto. -->
+    <ScrollView
+        android:id="@+id/noticesScroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="8dp"
+        android:layout_weight="1"
+        android:background="@drawable/card_step"
+        android:focusable="true"
+        android:padding="16dp">
+
+        <TextView
+            android:id="@+id/noticesText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="monospace"
+            android:textColor="@color/lc_text_2"
+            android:textSize="12sp" />
+    </ScrollView>
+</LinearLayout>

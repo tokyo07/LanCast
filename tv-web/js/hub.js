@@ -181,6 +181,21 @@ var Hub = (function () {
    *  {kind: 'gone'}                         -- SU Hub dice que la pantalla ya no existe
    *  {kind: 'unknown'}                      -- no se pudo confirmar nada: no tocar nada
    */
+  /**
+   * Token secreto de la vinculación: el Hub solo le da la configuración y los
+   * videos a la TV vinculada (ver hub/src/screenAuth.js). Va como ?token= y no
+   * como header para no disparar el pedido previo de CORS y para poder usarlo
+   * en las URLs de los videos.
+   */
+  function authQuery(screenId) {
+    return 'screen=' + encodeURIComponent(screenId) + '&token=' + encodeURIComponent(Store.getOrCreatePairingToken());
+  }
+
+  /** URL de descarga de un video para esta pantalla, con su token. */
+  function videoUrl(baseUrl, path, screenId) {
+    return baseUrl + path + '?' + authQuery(screenId);
+  }
+
   function fetchConfig(baseUrl, screenId, wsState) {
     var expected = Store.getHubId();
     var url = baseUrl + '/api/screens/' + encodeURIComponent(screenId) + '/config' +
@@ -189,7 +204,8 @@ var Hub = (function () {
       '&ws=' + (wsState.connected ? 1 : 0) +
       '&ws_intentos=' + wsState.attempts +
       (wsState.lastAttemptAt ? '&ws_hace=' + Math.round((Date.now() - wsState.lastAttemptAt) / 1000) : '') +
-      (wsState.lastError ? '&ws_error=' + encodeURIComponent(wsState.lastError) : '');
+      (wsState.lastError ? '&ws_error=' + encodeURIComponent(wsState.lastError) : '') +
+      '&' + authQuery(screenId);
 
     return request('GET', url, undefined, 8000).then(function (r) {
       if (r.status === 404) {
@@ -206,7 +222,7 @@ var Hub = (function () {
         // Mismas validaciones que ConfigRepository.parseVideos: el id se usa
         // como clave local y la url se pega detrás de baseUrl.
         if (!SAFE_VIDEO_ID_RE.test(v.id || '') || path.charAt(0) !== '/' || path.indexOf('//') === 0 ||
-            path.indexOf('..') >= 0 || path.indexOf('\\') >= 0) {
+            path.indexOf('..') >= 0 || path.indexOf('\\') >= 0 || path.indexOf('?') >= 0) {
           console.warn('Se ignora un video con id/url inválidos del Hub', v.id, path);
           continue;
         }
@@ -218,13 +234,13 @@ var Hub = (function () {
 
   /** Aviso "sin respuesta" a propósito: un fallo acá nunca afecta la reproducción. */
   function reportPlayback(baseUrl, screenId, videoId) {
-    return request('POST', baseUrl + '/api/screens/' + encodeURIComponent(screenId) + '/playback', { video_id: videoId }, 8000)
+    return request('POST', baseUrl + '/api/screens/' + encodeURIComponent(screenId) + '/playback?' + authQuery(screenId), { video_id: videoId }, 8000)
       .then(function (r) { return r.status >= 200 && r.status <= 299; })
       .catch(function () { return false; });
   }
 
   function reportPlaybackError(baseUrl, screenId, videoId, reason) {
-    return request('POST', baseUrl + '/api/screens/' + encodeURIComponent(screenId) + '/playback-error',
+    return request('POST', baseUrl + '/api/screens/' + encodeURIComponent(screenId) + '/playback-error?' + authQuery(screenId),
       { video_id: videoId, reason: String(reason || '').slice(0, 200) }, 8000)
       .then(function (r) { return r.status >= 200 && r.status <= 299; })
       .catch(function () { return false; });
@@ -232,6 +248,7 @@ var Hub = (function () {
 
   return {
     PORT: PORT,
+    videoUrl: videoUrl,
     isLocalIp: isLocalIp,
     baseUrlFor: baseUrlFor,
     resolveBaseUrl: resolveBaseUrl,

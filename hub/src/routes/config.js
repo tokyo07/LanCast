@@ -7,6 +7,7 @@ const notifications = require('../store/notifications');
 const screenStatus = require('../store/screenStatus');
 const { normScreenId, getOwn } = require('../ids');
 const { getHubId } = require('../hubIdentity');
+const { isAuthorized } = require('../screenAuth');
 
 const router = express.Router();
 
@@ -17,6 +18,23 @@ router.param('screenId', (req, res, next, raw) => {
   if (!id) return res.status(404).json({ error: 'Pantalla no encontrada', hub_id: getHubId() });
   req.screenId = id;
   next();
+});
+
+// Todas las rutas de la TV exigen el token de la TV vinculada (ver
+// screenAuth.js). 404 si la pantalla no existe -- la TV se desvincula solo si
+// lo dice SU Hub (hub_id) --; 401 si el token no corresponde, que la TV toma
+// como "no sé" y no borra nada.
+router.use('/:screenId', async (req, res, next) => {
+  // router.param no corre para router.use: se normaliza acá también.
+  req.screenId = normScreenId(req.params.screenId);
+  const screen = req.screenId && getOwn(manifestStore.get().screens, req.screenId);
+  if (!screen) return res.status(404).json({ error: 'Pantalla no encontrada', hub_id: getHubId() });
+  try {
+    if (await isAuthorized(req, req.screenId, screen)) return next();
+  } catch (err) {
+    return next(err);
+  }
+  res.status(401).json({ error: 'Esta TV no está vinculada a esta pantalla', hub_id: getHubId() });
 });
 
 router.get('/:screenId/config', (req, res) => {

@@ -26,7 +26,8 @@ function slugify(name) {
 router.get('/', (req, res) => {
   const manifest = manifestStore.get();
   const status = screenStatus.get();
-  const screens = Object.entries(manifest.screens).map(([id, s]) => ({
+  // token_hash (ver screenAuth.js) no sale del Hub: el panel no lo necesita.
+  const screens = Object.entries(manifest.screens).map(([id, { token_hash: _omit, ...s }]) => ({
     id,
     ...s,
     // Puede no haber nada todavía: una pantalla recién creada que aún no
@@ -69,8 +70,13 @@ router.post('/', async (req, res) => {
 
   let paired = false;
   if (pairCode) {
-    paired = pairing.complete(pairCode, id, name);
+    const tokenHash = pairing.complete(pairCode, id, name);
+    paired = Boolean(tokenHash);
     if (paired) {
+      // Solo esta TV podrá pedir la configuración y los videos de la pantalla.
+      await manifestStore.mutate((m) => {
+        if (m.screens[id]) m.screens[id].token_hash = tokenHash;
+      });
       try {
         notifications.add('tv_paired', `La TV "${name}" quedó vinculada`);
       } catch (err) {
@@ -83,7 +89,7 @@ router.post('/', async (req, res) => {
 });
 
 /** Vincular una TV a una pantalla que ya existe (reemplazo de TV, TV reseteada). */
-router.post('/:screenId/pair', (req, res) => {
+router.post('/:screenId/pair', async (req, res) => {
   const { screenId } = req.params;
   const screen = getOwn(manifestStore.get().screens, screenId);
   if (!screen) {
@@ -93,11 +99,16 @@ router.post('/:screenId/pair', (req, res) => {
   if (!pairing.CODE_RE.test(pairCode)) {
     return res.status(400).json({ error: 'El código de la TV tiene 6 números' });
   }
-  if (!pairing.complete(pairCode, screenId, screen.name)) {
+  const tokenHash = pairing.complete(pairCode, screenId, screen.name);
+  if (!tokenHash) {
     return res.status(404).json({
       error: 'Ninguna TV está mostrando ese código. Revisa que la TV tenga LanCast abierto y esté en la misma red que esta PC.',
     });
   }
+  // La TV nueva reemplaza a la anterior: la vieja deja de tener acceso.
+  await manifestStore.mutate((m) => {
+    if (m.screens[screenId]) m.screens[screenId].token_hash = tokenHash;
+  });
   res.json({ ok: true, id: screenId });
 });
 

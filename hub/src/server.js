@@ -18,6 +18,9 @@ const { publishHub } = require('./discovery');
 const { attachSync } = require('./sync');
 const { checkDiskSpace } = require('./diskSpace');
 const { getHubId } = require('./hubIdentity');
+const manifestStore = require('./store/manifest');
+const { normScreenId, getOwn } = require('./ids');
+const { isAuthorized } = require('./screenAuth');
 
 const FileStore = FileStoreFactory(session);
 const crypto = require('crypto');
@@ -125,7 +128,7 @@ app.use(TV_PUBLIC_PATHS, (req, res, next) => {
   res.set('Access-Control-Expose-Headers', 'Content-Length, Content-Range, Accept-Ranges');
   if (req.method === 'OPTIONS') {
     res.set('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-    res.set('Access-Control-Allow-Headers', 'Content-Type, Range');
+    res.set('Access-Control-Allow-Headers', 'Content-Type, Range, X-LanCast-Token');
     // Chrome (Private Network Access) lo pide antes de dejar que una página
     // hable con una IP de la red local.
     res.set('Access-Control-Allow-Private-Network', 'true');
@@ -142,7 +145,25 @@ app.get('/api/hub', (req, res) => res.json({ app: 'lancast-hub', hub_id: getHubI
 
 app.use('/api/screens', configRouter);
 app.use('/api/pair', pairRouter);
-app.use('/files', express.static(FILES_DIR));
+// Videos: solo para la TV vinculada a una pantalla que tenga ese video
+// asignado (?screen=<id>&token=<token>, o el header X-LanCast-Token). Antes
+// eran públicos para toda la red local. sendFile atiende los pedidos por
+// rangos (Range), que usan la descarga reanudable y el <video> de la app web.
+app.get('/files/videos/:file', async (req, res, next) => {
+  const match = /^([A-Za-z0-9_-]{1,128})\.mp4$/.exec(req.params.file);
+  const screenId = normScreenId(req.query.screen);
+  const manifest = manifestStore.get();
+  const screen = screenId && getOwn(manifest.screens, screenId);
+  if (!match || !screen || !screen.video_ids.includes(match[1])) return res.sendStatus(404);
+  try {
+    if (!(await isAuthorized(req, screenId, screen))) return res.sendStatus(401);
+  } catch (err) {
+    return next(err);
+  }
+  res.sendFile(path.join(FILES_DIR, 'videos', `${match[1]}.mp4`), { dotfiles: 'deny' }, (err) => {
+    if (err && !res.headersSent) res.sendStatus(err.status || 404);
+  });
+});
 
 // --- Primer arranque: crear la cuenta de administrador desde el navegador ---
 // Reemplaza a `npm run crear-admin` (consola) para usuarios sin conocimientos
@@ -166,6 +187,11 @@ app.post('/setup', (req, res, next) => {
       error: 'Por seguridad, la primera cuenta solo se puede crear desde la computadora donde está instalado LanCast Hub.',
     });
   }
+  // Aceptación expresa de los términos (TERMS.md): la cuenta de administrador
+  // es el paso por el que pasa siempre quien instala el Hub.
+  if ((req.body || {}).accept_terms !== true) {
+    return res.status(400).json({ error: 'Para continuar tienes que aceptar los términos de uso y la política de privacidad.' });
+  }
   const username = String((req.body || {}).username || '').trim();
   const password = String((req.body || {}).password || '');
   if (!/^[\p{L}\p{N}._-]{1,40}$/u.test(username)) {
@@ -183,6 +209,7 @@ app.post('/setup', (req, res, next) => {
   req.session.regenerate((err) => {
     if (err) return next(err);
     req.session.user = { username: user.username, role: user.role, password_changed_at: null };
+    console.log(`Cuenta de administrador creada; términos de uso aceptados (${new Date().toISOString()})`);
     res.json({ ok: true });
   });
 });

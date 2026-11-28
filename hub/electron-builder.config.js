@@ -47,6 +47,14 @@ module.exports = {
     '!**/.DS_Store',
   ],
 
+  // Avisos legales visibles en la carpeta del programa instalado: la licencia
+  // de LanCast y la de cada paquete de npm (scripts/licencias.js). Electron
+  // agrega solo LICENSE.electron.txt y LICENSES.chromium.html.
+  extraResources: [
+    { from: '../LICENSE', to: 'LICENSE.txt' },
+    { from: 'THIRD_PARTY_LICENSES_HUB.txt', to: 'THIRD_PARTY_LICENSES_HUB.txt' },
+  ],
+
   win: {
     icon: 'desktop/icon.png',
     target: [{ target: 'nsis', arch: ['x64'] }],

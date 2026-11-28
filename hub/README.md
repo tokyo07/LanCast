@@ -114,11 +114,14 @@ npm start
 Si la red bloquea mDNS, en la TV: *Configuración avanzada* → IP de esta
 computadora.
 
-## Endpoints que usa la TV (sin login)
+## Endpoints que usa la TV (sin login de panel)
 
-- `POST /api/pair` — emparejamiento por código.
-- `GET /api/screens/<id>/config` — videos asignados.
-- `GET /files/videos/<id>.mp4` — descarga.
+- `POST /api/pair` — emparejamiento por código. La TV manda un token secreto
+  aleatorio; el Hub guarda su hash en la pantalla (`token_hash`).
+- `GET /api/screens/<id>/config` y los reportes `/playback` — exigen ese token
+  (header `X-LanCast-Token` o `?token=`). Ver `src/screenAuth.js`.
+- `GET /files/videos/<id>.mp4?screen=<id>&token=<token>` — descarga, solo de
+  videos asignados a esa pantalla.
 - `ws://<hub>:4173/sync?screen_id=<id>` — aviso instantáneo de cambios.
 - `POST /api/screens/<id>/playback` y `/playback-error` — avisos al panel.
 

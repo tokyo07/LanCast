@@ -75,14 +75,18 @@ function findPending(code) {
   return r && !r.screenId ? r : null;
 }
 
-/** Asocia la solicitud pendiente con [code] a la pantalla [screenId]. */
+/**
+ * Asocia la solicitud pendiente con [code] a la pantalla [screenId]. Devuelve
+ * el hash del token de la TV (para guardarlo en la pantalla, ver
+ * screenAuth.js) o null si no hay ninguna TV mostrando ese código.
+ */
 function complete(code, screenId, screenName) {
   const r = findPending(code);
-  if (!r) return false;
+  if (!r) return null;
   r.screenId = screenId;
   r.screenName = screenName || null;
   r.pairedAt = Date.now();
-  return true;
+  return r.tokenHash;
 }
 
 module.exports = { announce, findPending, complete, CODE_RE };

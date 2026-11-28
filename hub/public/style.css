@@ -103,7 +103,9 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: "Inter", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  /* Tipografías del sistema: el panel no se conecta a ningún servidor externo
+     (antes cargaba Inter desde Google Fonts). */
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   font-size: var(--text-lg);
   line-height: 1.5;
   letter-spacing: -0.01em;
@@ -111,12 +113,12 @@ body {
 }
 
 h1, h2, h3 {
-  font-family: "Inter", sans-serif;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   margin: 0;
   text-wrap: balance;
 }
 
-code, .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+code, .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
 
 @media (prefers-reduced-motion: no-preference) {
   button, .card, .theme-toggle svg { transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease; }
@@ -566,7 +568,7 @@ body.login-page {
    (contenido, estado, borrar) dejaba el del medio flotando lejos de ambos. */
 .entity-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
 .entity-main strong { font-size: var(--text-base); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.meta { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: var(--text-xs); color: var(--ink-faint); }
+.meta { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: var(--text-xs); color: var(--ink-faint); }
 
 .screen-box { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: var(--space-8); margin-bottom: var(--space-7); }
 .screen-box:last-child { margin-bottom: 0; }
@@ -690,3 +692,12 @@ body.login-page {
 .hub-ip-label { font-size: var(--text-2xs); text-transform: uppercase; letter-spacing: .06em; color: var(--accent-strong); font-weight: 600; }
 .hub-ip-value { font-size: var(--text-2xl); font-variant-numeric: tabular-nums; letter-spacing: .02em; user-select: all; }
 .hub-ip-help { font-size: 12px; opacity: .8; }
+
+/* Pie con enlaces legales (solo enlaces: el panel no carga nada externo) */
+.legal-footer { text-align: center; color: var(--ink-faint); font-size: var(--text-xs); padding: 24px 16px 32px; }
+.legal-footer a { color: inherit; text-decoration: underline; }
+
+/* Casilla de aceptación de términos (crear la primera cuenta) */
+.login-card label.accept-terms { flex-direction: row; align-items: flex-start; gap: var(--space-2); font-weight: 400; font-size: var(--text-sm); line-height: 1.45; }
+.login-card label.accept-terms input { width: auto; margin-top: 3px; flex: none; }
+.login-card label.accept-terms a { color: var(--accent-strong); }

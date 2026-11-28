@@ -117,7 +117,7 @@ var Sync = (function () {
         if (i >= pending.length || !running || !baseUrl) return Promise.resolve();
         var item = pending[i];
         console.log('Guardando en la TV: ' + (item.filename || item.id));
-        return VideoCache.download(item.id, baseUrl + item.path, item.size_bytes).then(function (ok) {
+        return VideoCache.download(item.id, Hub.videoUrl(baseUrl, item.path, Store.getScreenId()), item.size_bytes).then(function (ok) {
           if (ok) {
             console.log('Guardado: ' + (item.filename || item.id));
             if (cb.onVideoCached) cb.onVideoCached(item.id);

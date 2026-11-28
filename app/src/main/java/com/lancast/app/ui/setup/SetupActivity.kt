@@ -22,6 +22,7 @@ import com.lancast.app.config.PairResult
 import com.lancast.app.config.PairingClient
 import com.lancast.app.config.PollingManager
 import com.lancast.app.config.ScreenIdentityStore
+import com.lancast.app.ui.legal.LicensesActivity
 import com.lancast.app.ui.player.PlayerActivity
 import com.lancast.app.util.AppRestarter
 import com.lancast.app.ui.welcome.WelcomeActivity
@@ -103,6 +104,9 @@ class SetupActivity : ComponentActivity() {
         }
         findViewById<Button>(R.id.doneButton).setOnClickListener { finish() }
         findViewById<Button>(R.id.restartButton).setOnClickListener { AppRestarter.restart(this) }
+        findViewById<Button>(R.id.legalButton).setOnClickListener {
+            startActivity(Intent(this, LicensesActivity::class.java))
+        }
         findViewById<Button>(R.id.successOkButton).setOnClickListener { goToPlayer() }
         // Volver al paso 1 (QR para descargar el Hub). Si la bienvenida está
         // debajo, se reutiliza en vez de apilar otra.

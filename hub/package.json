@@ -9,9 +9,9 @@
     "crear-admin": "node scripts/crear-admin.js",
     "respaldo": "node scripts/respaldo.js",
     "escritorio": "electron .",
-    "dist": "electron-builder --win --config electron-builder.config.js",
-    "dist:win": "electron-builder --win --config electron-builder.config.js",
-    "dist:mac": "electron-builder --mac --config electron-builder.config.js"
+    "dist": "node scripts/licencias.js && electron-builder --win --config electron-builder.config.js",
+    "dist:win": "node scripts/licencias.js && electron-builder --win --config electron-builder.config.js",
+    "dist:mac": "node scripts/licencias.js && electron-builder --mac --config electron-builder.config.js"
   },
   "dependencies": {
     "archiver": "^8.0.0",

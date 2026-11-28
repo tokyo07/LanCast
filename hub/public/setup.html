@@ -10,9 +10,6 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LanCast Hub — Crear cuenta</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body class="login-page">
@@ -38,6 +35,10 @@
       <label>
         Repite la contraseña
         <input type="password" name="password2" autocomplete="new-password" minlength="8" required>
+      </label>
+      <label class="accept-terms">
+        <input type="checkbox" name="accept_terms" required>
+        <span>Leí y acepto los <a href="https://github.com/tokyo07/LanCast/blob/main/TERMS.md" target="_blank" rel="noopener">términos de uso</a> y la <a href="https://github.com/tokyo07/LanCast/blob/main/PRIVACY.md" target="_blank" rel="noopener">política de privacidad</a>. Entiendo que soy responsable de los videos que muestre y de tener sus derechos, incluidas las licencias para mostrarlos en un negocio.</span>
       </label>
       <button type="submit">Crear cuenta y entrar</button>
       <p class="error" id="login-error" hidden></p>
@@ -77,7 +78,7 @@
       const res = await fetch('/setup', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username: data.get('username'), password: data.get('password') }),
+        body: JSON.stringify({ username: data.get('username'), password: data.get('password'), accept_terms: data.get('accept_terms') === 'on' }),
       });
       if (res.ok) {
         window.location.href = '/admin';

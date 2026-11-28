@@ -61,6 +61,12 @@
             android:theme="@style/Theme.LanCast.Fullscreen" />
 
         <activity
+            android:name=".ui.legal.LicensesActivity"
+            android:exported="false"
+            android:screenOrientation="userLandscape"
+            android:theme="@style/Theme.LanCast.Fullscreen" />
+
+        <activity
             android:name=".ui.setup.SetupActivity"
             android:exported="false"
             android:screenOrientation="userLandscape"

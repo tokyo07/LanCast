@@ -45,6 +45,7 @@ class PlaybackEventReporter(private val context: Context) {
                     requestMethod = "POST"
                     doOutput = true
                     setRequestProperty("Content-Type", "application/json")
+                    setRequestProperty(ConfigRepository.TOKEN_HEADER, identityStore.getOrCreatePairingToken())
                     connectTimeout = 8_000
                     readTimeout = 8_000
                 }
@@ -84,6 +85,7 @@ class PlaybackEventReporter(private val context: Context) {
                     requestMethod = "POST"
                     doOutput = true
                     setRequestProperty("Content-Type", "application/json")
+                    setRequestProperty(ConfigRepository.TOKEN_HEADER, identityStore.getOrCreatePairingToken())
                     connectTimeout = 8_000
                     readTimeout = 8_000
                 }

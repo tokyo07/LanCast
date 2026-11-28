@@ -44,7 +44,9 @@ class ConfigPollingWorker(
         }
 
         val remoteVideos = when (
-            val result = ConfigRepository().fetchVideosForScreen(baseUrl, screenId, identityStore.getHubId())
+            val result = ConfigRepository().fetchVideosForScreen(
+                baseUrl, screenId, identityStore.getHubId(), identityStore.getOrCreatePairingToken(),
+            )
         ) {
             is ScreenConfigResult.Unknown -> {
                 // No se pudo confirmar la configuración remota. NO es lo mismo que

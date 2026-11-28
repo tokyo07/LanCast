@@ -52,7 +52,12 @@ class ConfigRepository {
      * no dice nada sobre esta pantalla. Si la TV no tiene hub_id guardado
      * (vinculada antes de que existiera), se acepta el 404 de cualquier Hub.
      */
-    suspend fun fetchVideosForScreen(baseUrl: String, screenId: String, expectedHubId: String?): ScreenConfigResult =
+    suspend fun fetchVideosForScreen(
+        baseUrl: String,
+        screenId: String,
+        expectedHubId: String?,
+        token: String,
+    ): ScreenConfigResult =
         withContext(Dispatchers.IO) {
             var connection: HttpURLConnection? = null
             try {
@@ -77,6 +82,9 @@ class ConfigRepository {
                     requestMethod = "GET"
                     connectTimeout = 8_000
                     readTimeout = 8_000
+                    // Token secreto de la vinculación: el Hub solo le da la
+                    // configuración a la TV vinculada (ver hub/src/screenAuth.js).
+                    setRequestProperty(TOKEN_HEADER, token)
                 }
 
                 val responseCode = connection.responseCode
@@ -103,7 +111,7 @@ class ConfigRepository {
                     return@withContext ScreenConfigResult.Unknown
                 }
                 ScreenConfigResult.Videos(
-                    videos = parseVideos(json.getJSONArray("videos"), baseUrl),
+                    videos = parseVideos(json.getJSONArray("videos"), baseUrl, screenId, token),
                     screenName = json.optString("screen_name").takeIf { it.isNotBlank() && it != "null" },
                 )
             } catch (e: Exception) {
@@ -122,26 +130,31 @@ class ConfigRepository {
      * ítem inválido se salta;
      * no invalida toda la respuesta.
      */
-    private fun parseVideos(array: JSONArray, baseUrl: String): List<RemoteVideoConfig> {
+    private fun parseVideos(array: JSONArray, baseUrl: String, screenId: String, token: String): List<RemoteVideoConfig> {
         return (0 until array.length()).mapNotNull { i ->
             val obj = array.getJSONObject(i)
             val id = obj.getString("id")
             val path = obj.getString("url")
             if (!SAFE_ID.matches(id) || !path.startsWith("/") || path.startsWith("//") ||
-                path.contains("..") || path.contains("\\")
+                path.contains("..") || path.contains("\\") || path.contains("?")
             ) {
                 Log.w(tag, "Se ignora un video con id/url inválidos del Hub: id=$id url=$path")
                 return@mapNotNull null
             }
             RemoteVideoConfig(
                 id = id,
-                remoteUrl = baseUrl + path,
+                // El Hub solo entrega el video a la TV vinculada a una pantalla
+                // que lo tenga asignado: viajan la pantalla y el token.
+                remoteUrl = baseUrl + path +
+                    "?screen=${URLEncoder.encode(screenId, "UTF-8")}&token=${URLEncoder.encode(token, "UTF-8")}",
                 sha256 = obj.optString("sha256").takeIf { it.isNotBlank() },
             )
         }
     }
 
-    private companion object {
-        val SAFE_ID = Regex("^[A-Za-z0-9_\\-]{1,128}$")
+    companion object {
+        /** Header con el token de vinculación que exige el Hub (ver hub/src/screenAuth.js). */
+        const val TOKEN_HEADER = "X-LanCast-Token"
+        private val SAFE_ID = Regex("^[A-Za-z0-9_\\-]{1,128}$")
     }
 }

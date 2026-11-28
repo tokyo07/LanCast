@@ -44,6 +44,7 @@
     <string name="welcome_start">Empezar</string>
     <string name="welcome_have_hub">Ya tengo LanCast Hub</string>
     <string name="welcome_demo">Ver demostración</string>
+    <string name="welcome_terms_notice">Al continuar aceptas los términos de uso y la política de privacidad (arriba, en «Privacidad y licencias»).</string>
 
     <!-- Modo demostración (DemoActivity) -->
     <string name="demo_badge">Demostración</string>
@@ -66,4 +67,11 @@
     <string name="success_check" translatable="false">✓</string>
     <string name="success_ok">Entendido</string>
     <string name="success_auto_close">Esta pantalla se cerrará sola en %1$d s</string>
+
+    <!-- Privacidad y licencias (LicensesActivity) -->
+    <string name="legal_button">Privacidad y licencias</string>
+    <string name="legal_title">Privacidad y licencias</string>
+    <string name="legal_summary">LanCast no recopila, no vende y no comparte tus datos. No tiene cuentas en internet, publicidad ni analíticas: esta TV solo se comunica con el LanCast Hub que configures, normalmente dentro de tu propia red. Al usar LanCast aceptas los términos de uso: tú eres responsable del contenido que muestras y de tener sus derechos.</string>
+    <string name="legal_links">Política de privacidad: github.com/tokyo07/LanCast/blob/main/PRIVACY.md\nTérminos de uso: github.com/tokyo07/LanCast/blob/main/TERMS.md\nLanCast es software libre bajo la licencia MIT · © 2026 Douglas Macias</string>
+    <string name="legal_notices_header">Software de terceros (usa arriba y abajo del control para desplazarte):</string>
 </resources>

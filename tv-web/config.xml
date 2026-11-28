@@ -11,7 +11,7 @@
     <content src="index.html"/>
     <name>LanCast</name>
     <description>Muestra en bucle los videos que envías desde LanCast Hub, el programa gratuito para tu computadora, por tu propia red Wi-Fi.</description>
-    <author href="https://github.com/tokyo07/LanCast">LanCast</author>
+    <author href="https://github.com/tokyo07/LanCast">Douglas Macias</author>
     <license href="https://opensource.org/licenses/MIT">MIT</license>
     <icon src="img/tizen-icon-512x423.png"/>
     <feature name="http://tizen.org/feature/screen.size.normal.1080.1920"/>

@@ -18,12 +18,12 @@
         android:gravity="center_vertical"
         android:orientation="vertical"
         android:paddingLeft="64dp"
-        android:paddingTop="32dp"
+        android:paddingTop="24dp"
         android:paddingRight="64dp"
-        android:paddingBottom="32dp">
+        android:paddingBottom="20dp">
 
         <LinearLayout
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center_vertical"
             android:orientation="horizontal">
@@ -42,13 +42,29 @@
                 android:textColor="@color/lc_text"
                 android:textSize="22sp"
                 android:textStyle="bold" />
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <Button
+                android:id="@+id/legalButton"
+                style="@style/LanCast.Button.Secondary"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minHeight="44dp"
+                android:paddingLeft="20dp"
+                android:paddingRight="20dp"
+                android:text="@string/legal_button"
+                android:textSize="14sp" />
         </LinearLayout>
 
         <TextView
             style="@style/LanCast.Eyebrow"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="28dp"
+            android:layout_marginTop="18dp"
             android:text="@string/welcome_eyebrow" />
 
         <TextView
@@ -58,7 +74,7 @@
             android:layout_marginTop="14dp"
             android:text="@string/welcome_title"
             android:textColor="@color/lc_text"
-            android:textSize="34sp"
+            android:textSize="32sp"
             android:textStyle="bold" />
 
         <TextView
@@ -75,7 +91,7 @@
             android:id="@+id/introSteps"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="28dp"
+            android:layout_marginTop="18dp"
             android:baselineAligned="false"
             android:orientation="horizontal">
 
@@ -86,7 +102,7 @@
                 
                 android:background="@drawable/card_step"
                 android:orientation="vertical"
-                android:padding="20dp">
+                android:padding="16dp">
 
                 <TextView
                     android:layout_width="36dp"
@@ -123,7 +139,7 @@
                 android:layout_marginStart="16dp"
                 android:background="@drawable/card_step"
                 android:orientation="vertical"
-                android:padding="20dp">
+                android:padding="16dp">
 
                 <TextView
                     android:layout_width="36dp"
@@ -160,7 +176,7 @@
                 android:layout_marginStart="16dp"
                 android:background="@drawable/card_step"
                 android:orientation="vertical"
-                android:padding="20dp">
+                android:padding="16dp">
 
                 <TextView
                     android:layout_width="36dp"
@@ -195,7 +211,7 @@
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="28dp"
+            android:layout_marginTop="18dp"
             android:orientation="horizontal">
 
             <Button
@@ -221,6 +237,14 @@
                 android:layout_marginStart="16dp"
                 android:text="@string/welcome_demo" />
         </LinearLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:text="@string/welcome_terms_notice"
+            android:textColor="@color/lc_text_3"
+            android:textSize="13sp" />
     </LinearLayout>
 
     <!-- ===== Paso 1: descargar LanCast Hub ===== -->

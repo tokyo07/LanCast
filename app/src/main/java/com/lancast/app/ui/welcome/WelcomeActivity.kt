@@ -9,6 +9,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
 import com.lancast.app.R
 import com.lancast.app.ui.demo.DemoActivity
+import com.lancast.app.ui.legal.LicensesActivity
 import com.lancast.app.ui.setup.SetupActivity
 
 /**
@@ -41,6 +42,9 @@ class WelcomeActivity : ComponentActivity() {
             overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out)
         }
         findViewById<Button>(R.id.nextButton).setOnClickListener { openPairing() }
+        findViewById<Button>(R.id.legalButton).setOnClickListener {
+            startActivity(Intent(this, LicensesActivity::class.java))
+        }
         findViewById<Button>(R.id.backButton).setOnClickListener { showIntro() }
 
         // Atrás del control: del paso 1 vuelve a la bienvenida; de la

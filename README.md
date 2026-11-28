@@ -7,9 +7,9 @@
 **Muestra tus videos en todas las TVs de tu negocio o tu casa.**
 Desde tu computadora, por tu propia red Wi-Fi. Sin cables, sin nube y sin conocimientos técnicos.
 
-[![Descargar para Windows](https://img.shields.io/badge/Descargar_para-Windows-0EA5E9?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/tokyo07/LanCast/releases/latest/download/LanCast-Hub-Windows.exe)
-[![Descargar para Mac (Apple M1–M4)](https://img.shields.io/badge/Mac-Chip_Apple_(M1–M4)-4F46E5?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/tokyo07/LanCast/releases/latest/download/LanCast-Hub-Mac-arm64.dmg)
-[![Descargar para Mac (Intel)](https://img.shields.io/badge/Mac-Intel-334155?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/tokyo07/LanCast/releases/latest/download/LanCast-Hub-Mac-x64.dmg)
+[![Descargar para Windows](https://img.shields.io/badge/Descargar_para-Windows-0EA5E9?style=for-the-badge)](https://github.com/tokyo07/LanCast/releases/latest/download/LanCast-Hub-Windows.exe)
+[![Descargar para Mac (Apple M1–M4)](https://img.shields.io/badge/Mac-Chip_Apple_(M1–M4)-4F46E5?style=for-the-badge)](https://github.com/tokyo07/LanCast/releases/latest/download/LanCast-Hub-Mac-arm64.dmg)
+[![Descargar para Mac (Intel)](https://img.shields.io/badge/Mac-Intel-334155?style=for-the-badge)](https://github.com/tokyo07/LanCast/releases/latest/download/LanCast-Hub-Mac-x64.dmg)
 
 **App para la TV:** [![App de TV (APK)](https://img.shields.io/badge/Android_TV_·_Fire_TV-APK-16A34A?style=for-the-badge&logo=android&logoColor=white)](#instalar-la-app-en-la-tv)
 
@@ -237,6 +237,18 @@ npm run dist                          # instalador de Windows
 npm run dist:mac                      # instaladores de Mac
 ```
 
+## Privacidad
+
+LanCast no recopila ni comparte tus datos: todo queda en tu red. Lee la
+[política de privacidad](PRIVACY.md) y los [términos de uso](TERMS.md).
+Tú eres responsable del contenido que muestras y de tener sus derechos
+(incluidas las licencias para mostrar música o videos en un negocio).
+
 ## Licencia
 
-LanCast es software libre bajo la [licencia MIT](LICENSE) · © 2026 Douglas Macias
+LanCast es software libre bajo la [licencia MIT](LICENSE) · © 2026 Douglas Macias ·
+[Avisos de software de terceros](THIRD_PARTY_NOTICES.md)
+
+<sub>Amazon, Fire TV, Android, Google TV, Chromecast, Samsung, LG, Windows y Mac
+son marcas de sus respectivos dueños. LanCast es un proyecto independiente, no
+afiliado ni patrocinado por ellos.</sub>

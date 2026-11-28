@@ -89,7 +89,7 @@ var Player = (function () {
       if (blob) {
         fromCache = true;
       } else if (streamBase) {
-        src = streamBase + item.path;
+        src = Hub.videoUrl(streamBase, item.path, Store.getScreenId());
       } else {
         return tryFrom((index + 1) % playlist.length, tried + 1);
       }
