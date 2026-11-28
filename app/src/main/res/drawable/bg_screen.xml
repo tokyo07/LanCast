@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fondo de las pantallas de bienvenida: azul noche con un leve degradado. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <gradient
+        android:angle="315"
+        android:endColor="#0B1220"
+        android:centerColor="#0E1630"
+        android:startColor="#151A3D"
+        android:type="linear" />
+</shape>

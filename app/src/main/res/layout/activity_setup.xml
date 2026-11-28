@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Pantalla de vinculación (ver SetupActivity): paso 2 (código) y paso 3
+  (vinculada, cómo subir videos). También es la pantalla "TV vinculada" que
+  se abre manteniendo presionado OK. Se maneja solo con el control remoto. El
+  contenido va anclado arriba porque el teclado en pantalla de muchas TVs se
+  dibuja encima de la app sin achicarla.
+-->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_screen"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingLeft="64dp"
+        android:paddingTop="32dp"
+        android:paddingRight="64dp"
+        android:paddingBottom="32dp">
+
+        <!-- ===== Paso 2: código ===== -->
+        <LinearLayout
+            android:id="@+id/pairingSection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/LanCast.Eyebrow"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/pair_eyebrow" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="@string/pair_title"
+                android:textColor="@color/lc_text"
+                android:textSize="30sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/pairingCodeText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="16dp"
+                android:background="@drawable/card_step"
+                android:fontFamily="monospace"
+                android:letterSpacing="0.08"
+                android:paddingLeft="44dp"
+                android:paddingTop="10dp"
+                android:paddingRight="44dp"
+                android:paddingBottom="10dp"
+                android:textColor="@color/lc_accent"
+                android:textSize="64sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:lineSpacingExtra="6dp"
+                android:text="@string/pair_steps"
+                android:textColor="@color/lc_text_2"
+                android:textSize="17sp" />
+
+            <TextView
+                android:id="@+id/pairingStatusText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:gravity="center"
+                android:maxWidth="720dp"
+                android:textColor="@color/lc_text_3"
+                android:textSize="15sp" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/noHubButton"
+                    style="@style/LanCast.Button.Secondary"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/pair_no_hub_yet" />
+
+                <Button
+                    android:id="@+id/advancedButton"
+                    style="@style/LanCast.Button.Secondary"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:text="@string/pair_advanced" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/advancedSection"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="@string/setup_hub_ip_desc"
+                    android:textColor="@color/lc_text_3"
+                    android:textSize="14sp" />
+
+                <EditText
+                    android:id="@+id/hubIpInput"
+                    android:layout_width="360dp"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/setup_hub_ip_hint"
+                    android:imeOptions="actionDone"
+                    android:importantForAutofill="no"
+                    android:inputType="textUri"
+                    android:singleLine="true"
+                    android:textColor="@color/lc_text"
+                    android:textColorHint="#64748B" />
+
+                <Button
+                    android:id="@+id/saveHubIpButton"
+                    style="@style/LanCast.Button.Primary"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/pair_save_ip" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- ===== Paso 3: recién vinculada ===== -->
+        <LinearLayout
+            android:id="@+id/successSection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/successBadge"
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:background="@drawable/success_badge"
+                android:gravity="center"
+                android:text="@string/success_check"
+                android:textColor="@color/lc_success"
+                android:textSize="36sp"
+                android:textStyle="bold" />
+
+            <TextView
+                style="@style/LanCast.Eyebrow"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/success_eyebrow" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="@string/success_title"
+                android:textColor="@color/lc_text"
+                android:textSize="30sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/successNamedText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:textColor="@color/lc_text_2"
+                android:textSize="18sp" />
+
+            <TextView
+                android:id="@+id/successStepsText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:background="@drawable/card_step"
+                android:lineSpacingExtra="6dp"
+                android:padding="22dp"
+                android:textColor="@color/lc_text_2"
+                android:textSize="17sp" />
+
+            <Button
+                android:id="@+id/successOkButton"
+                style="@style/LanCast.Button.Primary"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
+                android:text="@string/success_ok" />
+
+            <TextView
+                android:id="@+id/successAutoCloseText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:textColor="@color/lc_text_3"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <!-- ===== TV ya vinculada (pulsación larga de OK) ===== -->
+        <LinearLayout
+            android:id="@+id/pairedSection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="80dp"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <ImageView
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:contentDescription="@null"
+                android:src="@mipmap/ic_launcher" />
+
+            <TextView
+                android:id="@+id/pairedText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:gravity="center"
+                android:textColor="@color/lc_text"
+                android:textSize="24sp" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="28dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/doneButton"
+                    style="@style/LanCast.Button.Primary"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="16dp"
+                    android:text="@string/pair_done" />
+
+                <Button
+                    android:id="@+id/unpairButton"
+                    style="@style/LanCast.Button.Secondary"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/pair_unpair" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

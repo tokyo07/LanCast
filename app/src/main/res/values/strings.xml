@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LanCast</string>
+
+    <!-- Emparejamiento (SetupActivity) -->
+    <string name="pair_eyebrow">Paso 2 de 3</string>
+    <string name="pair_title">Vincula esta TV</string>
+    <string name="pair_no_hub_yet">Aún no tengo LanCast Hub</string>
+    <string name="pair_steps">1. En tu computadora, abre el panel de LanCast Hub.\n2. En «Pantallas», escribe un nombre y este código.\n3. Pulsa «Agregar pantalla». La TV se configura sola.</string>
+    <string name="pair_status_searching">Buscando LanCast Hub en tu red…</string>
+    <string name="pair_status_waiting">LanCast Hub encontrado. Esperando que escribas el código…</string>
+    <string name="pair_status_hub_not_found">No encontramos LanCast Hub. Revisa que la computadora esté encendida, con LanCast Hub abierto y conectada a la misma red Wi-Fi que esta TV.</string>
+    <string name="pair_advanced">Configuración avanzada</string>
+    <string name="pair_save_ip">Guardar</string>
+    <string name="pair_paired_as">Esta TV está vinculada como «%1$s».</string>
+    <string name="pair_done">Listo</string>
+    <string name="pair_unpair">Desvincular</string>
+    <string name="setup_hub_ip_desc">Solo si la TV no encuentra el Hub sola: escribe la IP de la computadora</string>
+    <string name="setup_hub_ip_hint">IP del Hub (ej. 192.168.1.50)</string>
+    <string name="setup_error_hub_ip">Escribe solo la IP local del Hub, sin http:// ni puerto (ej. 192.168.1.50)</string>
+
+    <!-- Reproductor sin contenido (PlayerActivity) -->
+    <string name="player_empty_unconfigured">Esta TV todavía no está vinculada.\nPulsa OK en el control remoto para configurarla.</string>
+    <string name="player_empty_waiting">Todo listo. Esperando videos…\nAsigna videos a esta pantalla desde LanCast Hub y aparecerán aquí automáticamente.</string>
+
+    <!-- Animación de inicio (PlayerActivity) -->
+    <string name="splash_tagline">Tus videos en todas tus pantallas</string>
+
+    <!-- Bienvenida (WelcomeActivity) -->
+    <string name="hub_download_url" translatable="false">https://github.com/tokyo07/LanCast</string>
+    <string name="hub_download_url_short" translatable="false">github.com/tokyo07/LanCast</string>
+    <string name="welcome_eyebrow">Bienvenido</string>
+    <string name="welcome_title">Convierte esta TV en una pantalla de videos</string>
+    <string name="welcome_subtitle">Envía videos desde tu computadora a tus TVs por tu propia red Wi-Fi. Sin cables ni cuentas en internet.</string>
+    <string name="welcome_step1_title">Instala LanCast Hub</string>
+    <string name="welcome_step1_desc">El programa gratuito para tu computadora Windows o Mac.</string>
+    <string name="welcome_step2_title">Vincula esta TV</string>
+    <string name="welcome_step2_desc">Con un código de 6 números. Sin escribir direcciones.</string>
+    <string name="welcome_step3_title">Sube tus videos</string>
+    <string name="welcome_step3_desc">Elige qué se ve en cada TV. Se reproducen solos.</string>
+    <string name="welcome_start">Empezar</string>
+    <string name="welcome_have_hub">Ya tengo LanCast Hub</string>
+
+    <string name="download_eyebrow">Paso 1 de 3</string>
+    <string name="download_title">Instala LanCast Hub en tu computadora</string>
+    <string name="download_qr_caption">Escanea con la cámara de tu celular</string>
+    <string name="download_or_type">O escribe esta dirección en el navegador de tu computadora:</string>
+    <string name="download_steps">1. Descarga el instalador para Windows o Mac.\n2. Ábrelo e instálalo. LanCast Hub se abre solo.\n3. Crea tu cuenta en la página que aparece.</string>
+    <string name="download_same_network">La computadora y esta TV deben estar conectadas a la misma red Wi-Fi.</string>
+    <string name="download_next">Ya lo instalé, continuar</string>
+    <string name="download_back">Atrás</string>
+
+    <!-- Vinculación completada (SetupActivity) -->
+    <string name="success_eyebrow">Paso 3 de 3</string>
+    <string name="success_title">¡Listo! Esta TV quedó vinculada</string>
+    <string name="success_named">Se llama «%1$s» en el panel de LanCast Hub.</string>
+    <string name="success_steps">Ahora sube tus videos desde la computadora:\n1. En el panel, pulsa «Elegir archivo» y luego «Subir».\n2. En la pantalla «%1$s», elige un video y pulsa «Asignar».\n3. Se descargan solos y empiezan a reproducirse aquí.</string>
+    <string name="success_check" translatable="false">✓</string>
+    <string name="success_ok">Entendido</string>
+    <string name="success_auto_close">Esta pantalla se cerrará sola en %1$d s</string>
+</resources>

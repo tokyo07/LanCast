@@ -1,0 +1,41 @@
+# Node.js (hub/)
+node_modules/
+npm-debug.log*
+
+# Android (app/)
+*.apk
+*.aab
+.gradle/
+build/
+local.properties
+*.jks
+*.keystore
+keystore.properties
+# Auto-generado por Gradle en cada máquina (fija un JDK específico del
+# entorno local vía toolchain resolution) -- no es config del proyecto.
+gradle/gradle-daemon-jvm.properties
+
+# Datos locales del Hub (contenido real, no forma parte del repo)
+hub/data/
+hub/files/
+hub/respaldos/
+
+# Entorno
+.env
+.env.local
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Generados por hub/scripts/instalar-servicio.ps1
+hub/logs/
+hub/scripts/hub-servicio.cmd
+
+# Secreto de sesión del Hub (se genera solo al primer arranque)
+hub/.session-secret
+
+# Metadatos de macOS en discos exFAT/externos
+._*

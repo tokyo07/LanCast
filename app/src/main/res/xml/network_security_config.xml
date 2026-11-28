@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Desde API 28, Android bloquea tráfico HTTP/WS sin cifrar por defecto. Esta
+  app SOLO habla con el Hub Local dentro de la LAN (nunca sale a internet),
+  y el Hub corre en HTTP plano a propósito (ver docs/ARQUITECTURA.md,
+  sección 8.5, "Una advertencia honesta"). Sin este permiso explícito, tanto
+  ConfigRepository (HTTP) como HubSyncClient (WebSocket) fallarían siempre.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

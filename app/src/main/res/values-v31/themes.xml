@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 12+ dibuja su propia pantalla de arranque antes que la app:
+         que use el mismo azul para que empalme con la animación de inicio. -->
+    <style name="Theme.LanCast.Fullscreen" parent="Theme.LanCast">
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowBackground">@color/lc_bg</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowSplashScreenBackground">@color/lc_bg</item>
+    </style>
+</resources>

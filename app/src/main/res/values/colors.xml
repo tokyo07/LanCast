@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Colores de la marca (mismos tonos que el ícono: celeste → índigo). -->
+<resources>
+    <color name="lc_bg">#0B1220</color>
+    <color name="lc_surface">#131C31</color>
+    <color name="lc_surface_2">#1E293B</color>
+    <color name="lc_border">#273449</color>
+    <color name="lc_accent">#38BDF8</color>
+    <color name="lc_accent_2">#6366F1</color>
+    <color name="lc_text">#F8FAFC</color>
+    <color name="lc_text_2">#CBD5E1</color>
+    <color name="lc_text_3">#94A3B8</color>
+    <color name="lc_success">#4ADE80</color>
+</resources>

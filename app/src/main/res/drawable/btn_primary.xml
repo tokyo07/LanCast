@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Botón principal. Con el control remoto el foco tiene que verse de lejos:
+     al enfocarlo se aclara y gana un borde blanco. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true">
+        <shape>
+            <corners android:radius="28dp" />
+            <gradient android:angle="0" android:startColor="#7DD3FC" android:endColor="#818CF8" />
+            <stroke android:width="3dp" android:color="#FFFFFF" />
+        </shape>
+    </item>
+    <item android:state_pressed="true">
+        <shape>
+            <corners android:radius="28dp" />
+            <solid android:color="#0EA5E9" />
+        </shape>
+    </item>
+    <item>
+        <shape>
+            <corners android:radius="28dp" />
+            <gradient android:angle="0" android:startColor="#0EA5E9" android:endColor="#4F46E5" />
+        </shape>
+    </item>
+</selector>
