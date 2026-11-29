@@ -27,15 +27,17 @@ if (!hayKeystore) {
 
 android {
     namespace = "com.lancast.app"
-    compileSdk = 34
+    compileSdk = 36
 
     defaultConfig {
         // Identificador en la Amazon Appstore: NO se puede cambiar después de publicar.
         applicationId = "com.lancast.app"
-        // minSdk 23 (Android 6.0): cubre prácticamente todo el hardware de TV
-        // comercial actual.
-        minSdk = 23
-        targetSdk = 34
+        // minSdk 22 (Android 5.1 / Fire OS 5): Amazon pide 22 o menos para
+        // llegar a todos los Fire TV, incluidos los más viejos.
+        minSdk = 22
+        // targetSdk 36 (Android 16): Amazon lo exige para los Fire TV con
+        // Fire OS 16; con menos, la app no aparece en esos modelos.
+        targetSdk = 36
         versionCode = 1
         versionName = "1.0.0"
     }

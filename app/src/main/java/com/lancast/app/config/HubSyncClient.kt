@@ -162,6 +162,10 @@ class HubSyncClient(private val context: Context) {
                 override fun onOpen(webSocket: WebSocket, response: Response) {
                     Log.i(tag, "Conectado al Hub por WebSocket")
                     SyncStatus.registrarConectado()
+                    // Mientras no había conexión pudo haber cambios (por ejemplo,
+                    // un video asignado justo después de vincular la TV): sin
+                    // esto, la TV recién se enteraba en el poll de 15 minutos.
+                    onConfigChanged()
                 }
 
                 override fun onMessage(webSocket: WebSocket, text: String) {

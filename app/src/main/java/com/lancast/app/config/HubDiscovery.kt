@@ -58,7 +58,7 @@ class HubDiscovery(context: Context) {
                         // resolveService(NsdServiceInfo, ResolveListener) y
                         // NsdServiceInfo.host están deprecados desde API 34 a favor
                         // de una variante con Executor -- se usa la vieja a
-                        // propósito porque minSdk es 23 (mismo piso que el resto
+                        // propósito porque minSdk es 22 (mismo piso que el resto
                         // de la app).
                         @Suppress("DEPRECATION")
                         nsdManager.resolveService(service, object : NsdManager.ResolveListener {

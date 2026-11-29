@@ -23,7 +23,8 @@ import java.net.URL
  */
 class GenericHttpContentProvider : ContentProvider {
 
-    private val tag = "GenericHttpContentProvider"
+    // Máximo 23 caracteres: en Android 7 y anteriores un tag más largo falla.
+    private val tag = "GenericHttpProvider"
     private val connectTimeoutMs = 15_000
     private val readTimeoutMs = 15_000
     private val progressUpdateThresholdBytes = 256 * 1024L
@@ -68,7 +69,7 @@ class GenericHttpContentProvider : ContentProvider {
             val isResuming = responseCode == HttpURLConnection.HTTP_PARTIAL
             val bytesAlreadyOnDisk = if (isResuming) alreadyDownloaded else 0L
 
-            // connection.contentLengthLong requiere API 24. Para API 23 (minSdk),
+            // connection.contentLengthLong requiere API 24. Para API 22-23 (minSdk 22),
             // usamos el header directamente.
             val remainingBytes = connection.getHeaderField("Content-Length")?.toLongOrNull() ?: -1L
             val totalBytes = if (remainingBytes >= 0) bytesAlreadyOnDisk + remainingBytes else -1L

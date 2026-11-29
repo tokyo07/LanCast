@@ -61,13 +61,15 @@ class DemoActivity : ComponentActivity() {
         super.onStop()
     }
 
-    /** Cualquier tecla (salvo Atrás, que sale) vuelve a mostrar cómo salir. */
+    /**
+     * Las teclas del control (flechas, OK) vuelven a mostrar cómo salir. Las
+     * del sistema (Atrás, Inicio, volumen) siguen su camino normal: Atrás
+     * cierra la demostración con el gesto predictivo de Android 16.
+     */
     override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
-        if (keyCode != KeyEvent.KEYCODE_BACK) {
-            showHint()
-            return true
-        }
-        return super.onKeyDown(keyCode, event)
+        if (event.isSystem) return super.onKeyDown(keyCode, event)
+        showHint()
+        return true
     }
 
     private fun showHint() {
