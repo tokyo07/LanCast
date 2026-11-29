@@ -72,6 +72,6 @@
     <string name="legal_button">Privacidad y licencias</string>
     <string name="legal_title">Privacidad y licencias</string>
     <string name="legal_summary">LanCast no recopila, no vende y no comparte tus datos. No tiene cuentas en internet, publicidad ni analíticas: esta TV solo se comunica con el LanCast Hub que configures, normalmente dentro de tu propia red. Al usar LanCast aceptas los términos de uso: tú eres responsable del contenido que muestras y de tener sus derechos.</string>
-    <string name="legal_links">Política de privacidad: github.com/tokyo07/LanCast/blob/main/PRIVACY.md\nTérminos de uso: github.com/tokyo07/LanCast/blob/main/TERMS.md\nLanCast es software libre bajo la licencia MIT · © 2026 Douglas Macias</string>
+    <string name="legal_links">Política de privacidad: github.com/tokyo07/LanCast/blob/main/PRIVACY.md\nTérminos de uso: github.com/tokyo07/LanCast/blob/main/TERMS.md\nLanCast es software libre bajo la licencia MIT · © 2026 Douglas Macias\nContacto: syra.info@protonmail.com</string>
     <string name="legal_notices_header">Software de terceros (usa arriba y abajo del control para desplazarte):</string>
 </resources>

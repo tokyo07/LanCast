@@ -124,8 +124,10 @@ versión en español.
 
 ## 11. Contacto
 
-Para consultas sobre estos términos, abre una consulta en
-https://github.com/tokyo07/LanCast/issues.
+Desarrollador: Douglas Macias, Ecuador.
+
+Para consultas sobre estos términos, avisos legales (por ejemplo, de derechos
+de autor o de marca) o reportes de seguridad, escribe a **syra.info@protonmail.com**.
 
 ---
 
@@ -246,5 +248,7 @@ the Spanish and English versions differ, the Spanish version prevails.
 
 ## 11. Contact
 
-For questions about these terms, open an issue at
-https://github.com/tokyo07/LanCast/issues.
+Developer: Douglas Macias, Ecuador.
+
+For questions about these terms, legal notices (for example, copyright or
+trademark) or security reports, write to **syra.info@protonmail.com**.

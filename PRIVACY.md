@@ -123,8 +123,11 @@ con su fecha de actualización.
 
 ## Contacto
 
-Para preguntas sobre esta política, abre una consulta en
-https://github.com/tokyo07/LanCast/issues.
+Desarrollador: Douglas Macias, Ecuador.
+
+Para preguntas sobre privacidad, avisos legales o reportes de seguridad,
+escribe a **syra.info@protonmail.com**. No publiques datos personales en las consultas
+públicas de GitHub (issues): ahí solo van preguntas técnicas generales.
 
 ---
 
@@ -246,5 +249,8 @@ with its update date.
 
 ## Contact
 
-For questions about this policy, open an issue at
-https://github.com/tokyo07/LanCast/issues.
+Developer: Douglas Macias, Ecuador.
+
+For privacy questions, legal notices or security reports, write to
+**syra.info@protonmail.com**. Do not post personal data in GitHub's public issues: they are only
+for general technical questions.

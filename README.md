@@ -244,6 +244,8 @@ LanCast no recopila ni comparte tus datos: todo queda en tu red. Lee la
 Tú eres responsable del contenido que muestras y de tener sus derechos
 (incluidas las licencias para mostrar música o videos en un negocio).
 
+Contacto (privacidad, avisos legales y seguridad): **syra.info@protonmail.com**.
+
 ## Licencia
 
 LanCast es software libre bajo la [licencia MIT](LICENSE) · © 2026 Douglas Macias ·
