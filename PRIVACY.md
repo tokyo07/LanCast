@@ -1,11 +1,12 @@
 # Política de privacidad de LanCast
 
-*Última actualización: 28 de noviembre de 2026*
+*Última actualización: 1 de diciembre de 2026*
 
 [English version below](#lancast-privacy-policy)
 
 Esta política explica qué información usan la app **LanCast** para TV (Amazon
-Fire TV, Android TV, Google TV, y la versión web para Samsung y LG) y el
+Fire TV con Fire OS o con Vega OS, Android TV, Google TV, y la versión web
+para Samsung y LG) y el
 programa **LanCast Hub** para computadora, ambos desarrollados por Douglas
 Macias. El uso de LanCast se rige además por los [términos de uso](TERMS.md).
 
@@ -51,6 +52,16 @@ Hub lee la dirección IP de la TV y consulta las direcciones de tu red local, y
 guarda sus datos de vinculación en la memoria de la app de la TV. Pide permiso
 para usar la red, leer el modelo de la TV y recibir las teclas del control
 remoto.
+
+### En la app para Fire TV con Vega OS
+
+Es la misma app web, instalada como app de Vega OS, y usa la misma
+información. Para encontrar tu LanCast Hub lee la dirección IP y el modelo
+de la TV con las funciones del sistema de Amazon y consulta las direcciones
+de tu red local. Guarda los videos descargados y los datos de vinculación en
+la memoria de la app, y se borran al desinstalarla. Pide acceso a los
+servicios de red, de reproducción de video y audio y de teclado en pantalla
+del sistema. No se inicia sola al encender la TV.
 
 ### En LanCast Hub (tu computadora)
 
@@ -133,11 +144,11 @@ públicas de GitHub (issues): ahí solo van preguntas técnicas generales.
 
 # LanCast Privacy Policy
 
-*Last updated: November 28, 2026*
+*Last updated: December 1, 2026*
 
 This policy explains what information is used by the **LanCast** TV app
-(Amazon Fire TV, Android TV, Google TV, and the web version for Samsung and
-LG) and the **LanCast Hub** desktop program, both developed by Douglas Macias.
+(Amazon Fire TV with Fire OS or Vega OS, Android TV, Google TV, and the web
+version for Samsung and LG) and the **LanCast Hub** desktop program, both developed by Douglas Macias.
 Use of LanCast is also governed by the [terms of use](TERMS.md).
 
 ## Summary
@@ -181,6 +192,16 @@ LanCast Hub it reads the TV's IP address and checks the addresses of your
 local network, and it stores its pairing data in the TV app's storage. It
 requests permission to use the network, read the TV model and receive remote
 control keys.
+
+### App for Fire TV with Vega OS
+
+It is the same web app, installed as a Vega OS app, and it uses the same
+information. To find your LanCast Hub it reads the TV's IP address and model
+through Amazon's system functions and checks the addresses of your local
+network. It stores the downloaded videos and the pairing data in the app's
+storage, and they are deleted when the app is uninstalled. It requests access
+to the system's network, video and audio playback and on-screen keyboard
+services. It does not start by itself when the TV is turned on.
 
 ### LanCast Hub (your computer)
 

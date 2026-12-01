@@ -22,7 +22,7 @@ source "$HOME/vega/env"
 
 mkdir -p "$STAGE" "$SALIDA"
 rsync -a --delete --exclude '._*' --exclude '.DS_Store' \
-  --exclude node_modules --exclude /build --exclude /assets \
+  --exclude node_modules --exclude /build --exclude /assets/web \
   "$ORIGEN/" "$STAGE/"
 "$ORIGEN/tools/copiar-web.sh" "$STAGE/assets/web"
 

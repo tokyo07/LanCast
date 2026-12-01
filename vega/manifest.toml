@@ -4,6 +4,8 @@ schema-version = 1
 # paquete para tener una sola ficha en la tienda para Fire OS y Vega OS.
 [package]
 title = "LanCast"
+# Ícono del lanzador: assets/image/icon.png (copia de store-assets/store_icon_512.png)
+icon = "@image/icon.png"
 version = "1.0.0"
 # Subirlo en cada envío a la Amazon Appstore (o pasar --build-number).
 build-number = 1
