@@ -73,6 +73,7 @@
   }
 
   function onPageShown(page) {
+    if (page === 'demo') startDemo(); else stopDemo();
     if (page === 'pair') startPairing(); else stopPairing();
     if (page !== 'success') clearInterval(successTimer);
     if (page === 'ip') renderIp();
@@ -93,6 +94,42 @@
       splash.classList.remove('active', 'play', 'out');
       done();
     }, 1900);
+  }
+
+  // ---------------------------------------------------------------- demostración
+  // Video de muestra incluido en la app (media/demo.mp4, el mismo de
+  // app/src/main/res/raw/demo.mp4). No toca la vinculación ni los videos
+  // reales: el reproductor de abajo se detiene mientras tanto.
+  var demoActive = false;
+  var demoHintTimer = null;
+
+  function showDemoHint() {
+    var hint = $('demo-hint');
+    hint.hidden = false;
+    clearTimeout(demoHintTimer);
+    demoHintTimer = setTimeout(function () { hint.hidden = true; }, HINT_MS);
+  }
+
+  function startDemo() {
+    if (demoActive) return;
+    demoActive = true;
+    Player.stop();
+    var v = $('demo-video');
+    v.src = 'media/demo.mp4';
+    var p = v.play();
+    if (p && p.catch) p.catch(function (e) { console.warn('Demostración: play() falló: ' + e.message); });
+    showDemoHint();
+  }
+
+  function stopDemo() {
+    if (!demoActive) return;
+    demoActive = false;
+    clearTimeout(demoHintTimer);
+    var v = $('demo-video');
+    v.pause();
+    v.removeAttribute('src');
+    try { v.load(); } catch (e) { /* nada */ }
+    Player.start();
   }
 
   // ---------------------------------------------------------------- vinculación
@@ -303,6 +340,9 @@
     }
     if (Platform.isBackKey(code)) { e.preventDefault(); back(); return; }
 
+    // En la demostración, cualquier otra tecla vuelve a mostrar cómo salir.
+    if (page === 'demo') { e.preventDefault(); showDemoHint(); return; }
+
     if (page === 'player') {
       if (code === Platform.KEYS.ENTER) { e.preventDefault(); onPlayerEnterDown(); }
       return;
@@ -334,6 +374,7 @@
     'show-download': function () { activePage() === 'pair' ? replace('download') : open('download'); },
     'show-welcome': back,
     'show-pair': function () { activePage() === 'download' ? replace('pair') : open('pair'); },
+    'show-demo': function () { open('demo'); },
     'open-ip': function () { ipValue = Store.getManualIp() || Store.getLastIp() || ''; open('ip'); },
     'close-ip': back,
     'save-ip': saveIp,
