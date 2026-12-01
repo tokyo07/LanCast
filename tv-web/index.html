@@ -40,6 +40,26 @@
         <button class="btn secondary focusable" data-action="show-pair">Ya tengo LanCast Hub</button>
         <button class="btn secondary focusable" data-action="show-demo">Ver demostración</button>
       </div>
+      <p class="note terms-notice">Al continuar aceptas los términos de uso y la política de privacidad (en «Privacidad y licencias»).</p>
+      <button class="btn secondary small focusable corner-btn" data-action="show-legal">Privacidad y licencias</button>
+    </div>
+  </section>
+
+  <!-- Privacidad y licencias (como LicensesActivity en Android). Se abre desde
+       la bienvenida y desde las opciones. Arriba/abajo desplazan los avisos. -->
+  <section id="legal" class="screen page">
+    <div class="page-inner legal-inner">
+      <div class="eyebrow">LanCast</div>
+      <h1>Privacidad y licencias</h1>
+      <p class="body">LanCast no recopila, no vende y no comparte tus datos. No tiene cuentas en internet, publicidad ni analíticas: esta TV solo se comunica con el LanCast Hub que configures, normalmente dentro de tu propia red. Al usar LanCast aceptas los términos de uso: tú eres responsable del contenido que muestras y de tener sus derechos.</p>
+      <p class="body legal-links">Política de privacidad: github.com/tokyo07/LanCast/blob/main/PRIVACY.md<br>Términos de uso: github.com/tokyo07/LanCast/blob/main/TERMS.md<br>LanCast es software libre bajo la licencia MIT · © 2026 Douglas Macias<br>Contacto: syra.info@protonmail.com</p>
+      <p class="caption legal-header">Software de terceros (usa arriba y abajo del control para desplazarte):</p>
+      <div id="legal-notices" class="legal-notices">Las pantallas y la lógica de LanCast para TV no incluyen librerías ni recursos de terceros: todo su código y sus imágenes son propios, bajo la licencia MIT.
+
+El video del modo demostración es propio. Sus textos se dibujaron con la tipografía Roboto (Google, Licencia Apache 2.0); el archivo de la tipografía no se distribuye con la app.</div>
+      <div class="buttons">
+        <button class="btn primary focusable" data-action="close-legal" data-default>Volver</button>
+      </div>
     </div>
   </section>
 
@@ -128,6 +148,7 @@
         <button class="btn secondary focusable" data-action="restart">Reiniciar LanCast</button>
         <button class="btn secondary focusable" data-action="open-ip">Cambiar la IP del Hub</button>
         <button class="btn danger focusable" data-action="unpair">Desvincular</button>
+        <button class="btn secondary focusable" data-action="show-legal">Privacidad y licencias</button>
       </div>
       <div id="options-info" class="caption"></div>
     </div>

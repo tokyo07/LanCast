@@ -12,5 +12,7 @@
     "bgColor": "#0B1220",
     "resolution": "1920x1080",
     "disableBackHistoryAPI": true,
-    "requiredPermissions": []
+    "requiredACG": [
+        "network.query"
+    ]
 }

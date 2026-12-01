@@ -343,6 +343,14 @@
     // En la demostración, cualquier otra tecla vuelve a mostrar cómo salir.
     if (page === 'demo') { e.preventDefault(); showDemoHint(); return; }
 
+    // En «Privacidad y licencias», arriba/abajo desplazan los avisos (el
+    // único botón, «Volver», no necesita foco con flechas).
+    if (page === 'legal' && (code === Platform.KEYS.UP || code === Platform.KEYS.DOWN)) {
+      e.preventDefault();
+      $('legal-notices').scrollTop += (code === Platform.KEYS.DOWN ? 1 : -1) * $('legal-notices').clientHeight * 0.6;
+      return;
+    }
+
     if (page === 'player') {
       if (code === Platform.KEYS.ENTER) { e.preventDefault(); onPlayerEnterDown(); }
       return;
@@ -375,6 +383,8 @@
     'show-welcome': back,
     'show-pair': function () { activePage() === 'download' ? replace('pair') : open('pair'); },
     'show-demo': function () { open('demo'); },
+    'show-legal': function () { $('legal-notices').scrollTop = 0; open('legal'); },
+    'close-legal': back,
     'open-ip': function () { ipValue = Store.getManualIp() || Store.getLastIp() || ''; open('ip'); },
     'close-ip': back,
     'save-ip': saveIp,

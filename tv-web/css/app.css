@@ -242,6 +242,32 @@ h3 { margin: 1rem 0 0.4rem; font-size: 1.8rem; }
 }
 .btn.danger.focused { background: #F87171; }
 
+.btn.small { font-size: 1.3rem; padding: 0.7rem 1.6rem; }
+/* «Privacidad y licencias» arriba a la derecha de la bienvenida (como en Android). */
+.corner-btn { position: absolute; top: -2rem; right: 0; margin: 0; }
+.terms-notice { margin-top: 0.5rem; font-size: 1.2rem; }
+
+/* ---------- Privacidad y licencias ---------- */
+.legal-inner { top: 4rem; bottom: 3rem; }
+.legal-inner h1 { margin-bottom: 1rem; }
+.legal-inner .body { margin: 0 0 1rem; font-size: 1.45rem; max-width: 100rem; }
+.legal-links { color: #38BDF8; }
+.legal-header { margin: 0.5rem 0; }
+.legal-notices {
+  height: 16rem;
+  overflow-y: auto;
+  padding: 1rem 1.5rem;
+  border-radius: 1rem;
+  background: #131C31;
+  border: 0.125rem solid #273449;
+  color: #CBD5E1;
+  font-family: "Roboto Mono", Menlo, Consolas, monospace;
+  font-size: 1.15rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+.legal-inner .buttons { margin-top: 1.5rem; }
+
 /* ---------- IP manual ---------- */
 .ip-value {
   display: inline-block;

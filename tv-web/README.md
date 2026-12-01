@@ -15,6 +15,12 @@ se puede reproducir, y opciones con OK mantenido («Reiniciar LanCast»,
 cambiar la IP del Hub, desvincular). Todo se maneja con las flechas y OK del
 control remoto. Con «Ver demostración» (bienvenida) se reproduce en bucle un
 video de muestra incluido en la app, sin Hub, igual que en Android.
+«Privacidad y licencias» (arriba a la derecha en la bienvenida, y en las
+opciones) muestra el resumen de privacidad, los enlaces a la política y los
+términos, y los avisos de software de terceros.
+
+En LG, `appinfo.json` declara `"requiredACG": ["network.query"]`: lo pide
+`luna://com.palm.connectionmanager/getStatus`, que da la IP de la TV.
 
 La misma app web es también la versión para los Fire TV con **Vega OS**
 (`vega/`, ver su README): cualquier cambio acá llega a Vega al recompilar.
@@ -146,6 +152,13 @@ todavía en una TV ni en los emuladores.**
    y para publicar hace falta el de Samsung, que incluye el DUID de la TV.)
    **Respaldar la carpeta del certificado**: como la llave de Android, sin
    ella no se puede actualizar la app publicada.
+
+**En esta Mac (dic 2026):** está instalado solo el CLI de Tizen Studio 6.1
+(`~/tizen-studio`, sin IDE ni TV Extensions) y el perfil `LanCast` usa un
+certificado de **autor** propio (`~/tizen-studio-data/keystore/author/lancast-author.p12`,
+copia y contraseña en `privado/tizen/`, fuera de git) con el distribuidor
+genérico de Tizen. Ese `.wgt` sirve para el emulador, **no para una TV real
+ni para la tienda**: para eso hay que hacer el paso 3 con la cuenta Samsung.
 
 ### Emulador
 
