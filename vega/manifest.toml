@@ -1,0 +1,70 @@
+schema-version = 1
+
+# Mismo id que la app de Fire OS (com.lancast.app): Amazon pide el mismo
+# paquete para tener una sola ficha en la tienda para Fire OS y Vega OS.
+[package]
+title = "LanCast"
+version = "1.0.0"
+# Subirlo en cada envío a la Amazon Appstore (o pasar --build-number).
+build-number = 1
+id = "com.lancast.app"
+
+[os.version]
+min = "2.0"
+target = "2.0"
+
+[needs]
+[[needs.module]]
+id = "/com.amazon.vega.os@IVega_1_2"
+
+[components]
+[[components.interactive]]
+id = "com.lancast.app.main"
+runtime-module = "/com.amazon.kepler.runtime.react_native_kepler_4@IReactNativeKepler_0"
+launch-type = "singleton"
+categories = ["com.amazon.category.main"]
+
+# El Hub corre en HTTP sin cifrar dentro de la red local, en una IP que no se
+# conoce de antemano (la TV la busca barriendo su subred). Vega bloquea todo
+# HTTP salvo lo que se permita acá. La app solo arma URLs http:// hacia IPs
+# de red local (ver Hub.isLocalIp en tv-web/js/hub.js).
+[network-traffic-policy.cleartext]
+allowed-domains = ["*"]
+
+[wants]
+# Página web de la app (tv-web/) dentro de un WebView
+[[wants.service]]
+id = "com.amazon.webview.renderer_service"
+
+# Teclado en pantalla (escribir la IP del Hub a mano)
+[[wants.service]]
+id = "com.amazon.inputmethod.service"
+
+# Reproducción de video y audio en el WebView
+[[wants.service]]
+id = "com.amazon.media.server"
+[[wants.service]]
+id = "com.amazon.mediametrics.service"
+[[wants.service]]
+id = "com.amazon.mediabuffer.service"
+[[wants.service]]
+id = "com.amazon.mediatransform.service"
+[[wants.service]]
+id = "com.amazon.audio.stream"
+[[wants.service]]
+id = "com.amazon.audio.control"
+
+# IP de la TV, para buscar el Hub en su misma subred (getIpConfig no pide privilegio)
+[[wants.service]]
+id = "com.amazon.network.service"
+
+# Accesibilidad
+[[wants.service]]
+id = "com.amazon.kepler.ucc.publisher"
+
+# Group-IPC para los servicios de medios
+[[wants.service]]
+id = "com.amazon.gipc.uuid.*"
+[offers]
+[[offers.service]]
+id = "com.amazon.gipc.uuid.*"

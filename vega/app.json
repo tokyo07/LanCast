@@ -1,0 +1,5 @@
+{
+  "//": "El nombre tiene que ser <id del paquete>.main (lo exige Vega)",
+  "name": "com.lancast.app.main",
+  "displayName": "LanCast"
+}

@@ -38,8 +38,18 @@
       <div class="buttons">
         <button class="btn primary focusable" data-action="show-download" data-default>Empezar</button>
         <button class="btn secondary focusable" data-action="show-pair">Ya tengo LanCast Hub</button>
+        <button class="btn secondary focusable" data-action="show-demo">Ver demostración</button>
       </div>
     </div>
+  </section>
+
+  <!-- Modo demostración (como DemoActivity en Android): video de muestra
+       incluido en la app, en bucle. Para el revisor de la tienda, que no
+       tiene Hub, y para ver cómo se ve LanCast antes de instalar nada. -->
+  <section id="demo" class="screen page demo">
+    <video id="demo-video" loop muted playsinline preload="none"></video>
+    <div class="demo-badge">Demostración</div>
+    <div id="demo-hint" class="options-hint">Así se verán tus videos en esta TV, en bucle y a pantalla completa.<br>Pulsa Atrás en el control remoto para volver.</div>
   </section>
 
   <!-- Paso 1: descargar el Hub -->

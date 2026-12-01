@@ -19,7 +19,7 @@ SALIDA="${LANCAST_DIST:-$HOME/LanCast-dist}/tv"
 rm -rf "$STAGE" && mkdir -p "$STAGE" "$SALIDA"
 # Solo lo que corre en la TV (sin README, tools ni archivos de macOS).
 rsync -a --exclude '._*' --exclude '.DS_Store' \
-  "$ORIGEN/index.html" "$ORIGEN/css" "$ORIGEN/js" "$ORIGEN/img" \
+  "$ORIGEN/index.html" "$ORIGEN/css" "$ORIGEN/js" "$ORIGEN/img" "$ORIGEN/media" \
   "$ORIGEN/config.xml" "$ORIGEN/appinfo.json" "$STAGE/"
 
 if [[ "$DESTINO_PLATAFORMA" == "tizen" || "$DESTINO_PLATAFORMA" == "todo" ]]; then

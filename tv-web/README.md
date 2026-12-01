@@ -13,7 +13,11 @@ pantalla completa. Aviso instantáneo por WebSocket (`/sync?screen_id=`), poll
 cada 15 min de respaldo, aviso al panel cuando un video empieza a verse o no
 se puede reproducir, y opciones con OK mantenido («Reiniciar LanCast»,
 cambiar la IP del Hub, desvincular). Todo se maneja con las flechas y OK del
-control remoto.
+control remoto. Con «Ver demostración» (bienvenida) se reproduce en bucle un
+video de muestra incluido en la app, sin Hub, igual que en Android.
+
+La misma app web es también la versión para los Fire TV con **Vega OS**
+(`vega/`, ver su README): cualquier cambio acá llega a Vega al recompilar.
 
 ## Estructura
 
@@ -27,7 +31,8 @@ control remoto.
 | `js/player.js` | Reproductor en bucle + vigilante contra la pantalla negra |
 | `js/sync.js` | Poll de 15 min + WebSocket + descargas |
 | `js/nav.js` | Foco con el D-pad |
-| `js/app.js` | Flujo de pantallas y control remoto |
+| `js/app.js` | Flujo de pantallas, modo demostración y control remoto |
+| `media/demo.mp4` | Video del modo demostración (copia de `app/src/main/res/raw/demo.mp4`) |
 | `tools/empaquetar.sh` | Arma el `.wgt` y el `.ipk` |
 
 El JavaScript está escrito en **ES5 a propósito** (sin `const`, flechas,
