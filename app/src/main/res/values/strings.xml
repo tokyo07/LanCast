@@ -6,10 +6,11 @@
     <string name="pair_eyebrow">Paso 2 de 3</string>
     <string name="pair_title">Vincula esta TV</string>
     <string name="pair_no_hub_yet">Aún no tengo LanCast Hub</string>
+    <string name="pair_demo">Ver demostración sin LanCast Hub</string>
     <string name="pair_steps">1. En tu computadora, abre el panel de LanCast Hub.\n2. En «Pantallas», escribe un nombre y este código.\n3. Pulsa «Agregar pantalla». La TV se configura sola.</string>
     <string name="pair_status_searching">Buscando LanCast Hub en tu red…</string>
     <string name="pair_status_waiting">LanCast Hub encontrado. Esperando que escribas el código…</string>
-    <string name="pair_status_hub_not_found">No encontramos LanCast Hub. Revisa que la computadora esté encendida, con LanCast Hub abierto y conectada a la misma red Wi-Fi que esta TV.</string>
+    <string name="pair_status_hub_not_found">No encontramos LanCast Hub. Revisa que la computadora esté encendida, con LanCast Hub abierto y conectada a la misma red Wi-Fi que esta TV. ¿Solo quieres ver cómo funciona? Pulsa «Ver demostración».</string>
     <string name="pair_advanced">Configuración avanzada</string>
     <string name="pair_save_ip">Guardar</string>
     <string name="pair_paired_as">Esta TV está vinculada como «%1$s».</string>

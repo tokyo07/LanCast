@@ -80,10 +80,20 @@
                 android:textColor="@color/lc_text_3"
                 android:textSize="15sp" />
 
-            <LinearLayout
+            <!-- Para probar sin LanCast Hub (el revisor de Amazon se quedaba
+                 aquí esperando un Hub que no tiene). -->
+            <Button
+                android:id="@+id/demoButton"
+                style="@style/LanCast.Button.Primary"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="18dp"
+                android:text="@string/pair_demo" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
                 android:orientation="horizontal">
 
                 <Button

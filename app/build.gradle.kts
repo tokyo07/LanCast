@@ -38,8 +38,8 @@ android {
         // targetSdk 36 (Android 16): Amazon lo exige para los Fire TV con
         // Fire OS 16; con menos, la app no aparece en esos modelos.
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.0.1"
     }
 
     signingConfigs {

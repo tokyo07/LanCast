@@ -22,6 +22,7 @@ import com.lancast.app.config.PairResult
 import com.lancast.app.config.PairingClient
 import com.lancast.app.config.PollingManager
 import com.lancast.app.config.ScreenIdentityStore
+import com.lancast.app.ui.demo.DemoActivity
 import com.lancast.app.ui.legal.LicensesActivity
 import com.lancast.app.ui.player.PlayerActivity
 import com.lancast.app.util.AppRestarter
@@ -108,6 +109,9 @@ class SetupActivity : ComponentActivity() {
             startActivity(Intent(this, LicensesActivity::class.java))
         }
         findViewById<Button>(R.id.successOkButton).setOnClickListener { goToPlayer() }
+        findViewById<Button>(R.id.demoButton).setOnClickListener {
+            startActivity(Intent(this, DemoActivity::class.java))
+        }
         // Volver al paso 1 (QR para descargar el Hub). Si la bienvenida está
         // debajo, se reutiliza en vez de apilar otra.
         findViewById<Button>(R.id.noHubButton).setOnClickListener {
@@ -149,7 +153,9 @@ class SetupActivity : ComponentActivity() {
             statusText.setText(R.string.pair_status_searching)
             // Sin foco inicial, la primera pulsación de OK del control remoto
             // solo enfoca el botón y no hace nada visible (visto en Android TV).
-            findViewById<Button>(R.id.advancedButton).requestFocus()
+            // La demostración va primero: quien no tiene Hub (por ejemplo, el
+            // revisor de la tienda) puede seguir sin quedarse esperando aquí.
+            findViewById<Button>(R.id.demoButton).requestFocus()
         } else if (justPaired) {
             pairingSection.visibility = View.GONE
             pairedSection.visibility = View.GONE
