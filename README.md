@@ -11,7 +11,8 @@ Desde tu computadora, por tu propia red Wi-Fi. Sin cables, sin nube y sin conoci
 [![Descargar para Mac (Apple M1–M4)](https://img.shields.io/badge/Mac-Chip_Apple_(M1–M4)-4F46E5?style=for-the-badge)](https://github.com/tokyo07/LanCast/releases/latest/download/LanCast-Hub-Mac-arm64.dmg)
 [![Descargar para Mac (Intel)](https://img.shields.io/badge/Mac-Intel-334155?style=for-the-badge)](https://github.com/tokyo07/LanCast/releases/latest/download/LanCast-Hub-Mac-x64.dmg)
 
-**App para la TV:** [![App de TV (APK)](https://img.shields.io/badge/Android_TV_·_Fire_TV-APK-16A34A?style=for-the-badge&logo=android&logoColor=white)](#instalar-la-app-en-la-tv)
+**App para la TV:** [![Disponible en Amazon Appstore](https://img.shields.io/badge/Amazon_Appstore-Fire_TV-FF9900?style=for-the-badge)](https://www.amazon.com/dp/B0HDK3V7XV)
+[![App de TV (APK)](https://img.shields.io/badge/Android_TV_·_Fire_TV-APK-16A34A?style=for-the-badge&logo=android&logoColor=white)](#instalar-la-app-en-la-tv)
 
 <sub>Gratis y de código abierto · [Todas las versiones](https://github.com/tokyo07/LanCast/releases)</sub>
 
@@ -40,7 +41,7 @@ vitrinas o simplemente tus videos en casa.
 
 | Tu TV | Cómo instalar LanCast |
 |---|---|
-| **Amazon Fire TV** (Fire TV Stick, Fire TV Cube, TVs con Fire TV) | Amazon Appstore *(próximamente)*. Mientras tanto, con el APK (abajo). |
+| **Amazon Fire TV** (Fire TV Stick, Fire TV Cube, TVs con Fire TV) | **[Amazon Appstore](https://www.amazon.com/dp/B0HDK3V7XV)**: en tu Fire TV busca *LanCast* e instálala, o ábrela desde ese enlace. |
 | **Android TV / Google TV** (Sony, TCL, Hisense, Philips, Xiaomi, Chromecast con Google TV…) | Con el APK (abajo). |
 | **Samsung (Tizen) y LG (webOS)** | Todavía no hay versión. Conecta a la TV un Fire TV Stick o un Chromecast con Google TV (puerto HDMI) e instala LanCast ahí. |
 
@@ -220,7 +221,7 @@ flowchart LR
 
 | Carpeta | Contenido |
 |---|---|
-| `app/` | App Android TV en Kotlin (`com.lancast.app`), Media3 ExoPlayer + WorkManager. Solo para Amazon Appstore. |
+| `app/` | App Android TV en Kotlin (`com.lancast.app`), Media3 ExoPlayer + WorkManager. Publicada en la [Amazon Appstore](https://www.amazon.com/dp/B0HDK3V7XV); APK firmado en Releases para Android TV. |
 | `hub/` | LanCast Hub: Node.js + Express + WebSocket, empaquetado con Electron. Ver [hub/README.md](hub/README.md). |
 | `store-assets/` | Ícono y banner de la ficha de la Appstore (`tools/make_icons.py`). |
 | `docs/img/` | Capturas de la app de TV. |
