@@ -572,11 +572,46 @@ body.login-page {
 
 .screen-box { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: var(--space-8); margin-bottom: var(--space-7); }
 .screen-box:last-child { margin-bottom: 0; }
-.screen-head { display: flex; align-items: center; gap: var(--space-5); margin-bottom: var(--space-6); flex-wrap: wrap; }
-.screen-head strong { font-size: var(--text-md); }
-.screen-head .meta { background: var(--surface-2); padding: 2px var(--space-2); border-radius: var(--radius-xs); }
-.screen-head .danger-btn { margin-left: auto; white-space: nowrap; }
+/* Tarjeta de pantalla, de arriba abajo: nombre + estado, tres casillas de
+   datos, videos, y al pie las acciones poco frecuentes. */
+.screen-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); margin-bottom: var(--space-7); flex-wrap: wrap; }
+.screen-title { margin: 0; font-size: var(--text-xl); font-weight: 700; min-width: 0; overflow-wrap: anywhere; }
+.screen-kicker { font-weight: 500; color: var(--ink-muted); }
 .danger-btn { white-space: nowrap; }
+
+/* Estado de la conexión: lo primero que hay que poder leer de un vistazo. */
+.conn-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 6px 14px 6px 12px;
+  border-radius: 999px;
+  font-size: var(--text-md);
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+  border: 1px solid transparent;
+}
+.conn-dot { width: 9px; height: 9px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+.conn-pill.is-online { background: var(--accent); color: var(--accent-ink); }
+.conn-pill.is-online .conn-dot { animation: conn-pulse 2s ease-out infinite; }
+.conn-pill.is-offline { background: var(--danger-soft); color: var(--danger-strong); border-color: var(--danger); }
+.conn-pill.is-unknown { background: var(--surface-2); color: var(--ink-muted); }
+@keyframes conn-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.45); }
+  70% { box-shadow: 0 0 0 7px rgba(0, 0, 0, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(0, 0, 0, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .conn-pill.is-online .conn-dot { animation: none; }
+}
+
+.info-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); margin-bottom: var(--space-6); }
+.info-tile { display: flex; flex-direction: column; gap: 3px; padding: var(--space-5) var(--space-6); background: var(--surface-2); border-radius: var(--radius-xs); min-width: 0; }
+.info-label { font-size: var(--text-2xs); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); }
+.info-value { font-size: var(--text-base); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.screen-actions { display: flex; justify-content: space-between; align-items: center; gap: var(--space-5); margin-top: var(--space-7); padding-top: var(--space-6); border-top: 1px solid var(--border); }
 
 /* Despliega la lista de videos de una pantalla. Es .link-btn (discreto, no
    compite con "Eliminar pantalla") más el triangulito y algo de aire. */
@@ -701,3 +736,9 @@ body.login-page {
 .login-card label.accept-terms { flex-direction: row; align-items: flex-start; gap: var(--space-2); font-weight: 400; font-size: var(--text-sm); line-height: 1.45; }
 .login-card label.accept-terms input { width: auto; margin-top: 3px; flex: none; }
 .login-card label.accept-terms a { color: var(--accent-strong); }
+
+/* Celular: las tres casillas no entran en una fila sin cortar el texto. */
+@media (max-width: 480px) {
+  .info-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .info-tile:last-child { grid-column: 1 / -1; }
+}
