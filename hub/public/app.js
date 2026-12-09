@@ -270,13 +270,11 @@ function renderVideos() {
  * tiene nada que mostrar todavía.
  */
 function describeScreenStatus(screen) {
-  return {
-    ultimaVez: screen.last_seen_at ? timeAgo(screen.last_seen_at) : 'Nunca',
-    version: screen.app_version_name ? `v${screen.app_version_name}` : '—',
-    versionDetalle: screen.app_version_name
-      ? `Versión ${screen.app_version_name} (código ${screen.app_version_code})`
-      : 'La TV todavía no informó su versión',
-  };
+  if (!screen.last_seen_at) return 'nunca consultó su configuración';
+  const version = screen.app_version_name
+    ? `v${screen.app_version_name} (${screen.app_version_code})`
+    : 'versión desconocida';
+  return `${version} · vista ${timeAgo(screen.last_seen_at)}`;
 }
 
 /**
@@ -289,31 +287,16 @@ function describeScreenStatus(screen) {
  */
 function describePush(screen) {
   const ws = screen.ws;
-  // Sin datos: pantalla recién creada o TV con una app anterior a este reporte.
-  if (!ws) {
-    return screen.last_seen_at
-      ? { texto: 'Sin datos', clase: 'is-unknown', detalle: 'La TV no informa el estado de su conexión' }
-      : { texto: 'Esperando la TV', clase: 'is-unknown', detalle: 'La TV todavía no se conectó a este Hub' };
-  }
-  if (ws.conectado) {
-    return { texto: 'Conectado', clase: 'is-online', detalle: `Recibe los cambios al instante · ${ws.intentos} intento(s) desde que arrancó la app` };
-  }
+  if (!ws) return null;
+  if (ws.conectado) return { texto: 'push conectado', clase: 'is-online', detalle: `${ws.intentos} intento(s) desde que arrancó la app` };
   const partes = [];
   if (ws.intentos != null) partes.push(`${ws.intentos} intento(s)`);
   if (ws.hace_segundos != null) partes.push(`último hace ${ws.hace_segundos}s`);
   return {
-    texto: 'Sin conexión',
+    texto: 'push caído',
     clase: 'is-offline',
     detalle: [partes.join(', '), ws.ultimo_error].filter(Boolean).join(' — ') || 'sin detalle',
   };
-}
-
-/** Casilla de dato (etiqueta arriba, valor abajo) de la tarjeta de pantalla. */
-function infoTile(etiqueta, valor, detalle) {
-  return el('div', { class: 'info-tile', title: detalle || undefined }, [
-    el('span', { class: 'info-label', text: etiqueta }),
-    el('span', { class: 'info-value', text: valor }),
-  ]);
 }
 
 /**
@@ -335,30 +318,20 @@ function renderScreens() {
   state.screens.forEach((screen) => {
     const box = el('div', { class: 'screen-box' });
     const push = describePush(screen);
-    const status = describeScreenStatus(screen);
+    const cabecera = [
+      el('strong', { text: screen.name }),
+      el('span', { class: 'meta', text: `${screen.id} · ${describeScreenStatus(screen)}` }),
+    ];
+    if (push) {
+      // El detalle va en el title: en el 99% de los casos alcanza con el
+      // badge, y el motivo del fallo solo interesa cuando algo anda mal.
+      cabecera.push(el('span', { class: `status-badge ${push.clase}`, title: push.detalle, text: push.texto }));
+    }
+    cabecera.push(el('button', { class: 'link-btn', onclick: () => pairExistingScreen(screen.id), text: 'Vincular TV' }));
+    cabecera.push(el('button', { class: 'danger-btn', onclick: () => deleteScreen(screen.id), text: 'Eliminar pantalla' }));
+    box.appendChild(el('div', { class: 'screen-head' }, cabecera));
+
     const cantidad = screen.video_ids.length;
-
-    // Cabecera: nombre y estado de la conexión, lo primero que se mira. El id
-    // técnico no se muestra (repetía el nombre); queda en el title.
-    box.appendChild(el('div', { class: 'screen-head' }, [
-      el('h3', { class: 'screen-title', title: `Id: ${screen.id}` }, [
-        el('span', { class: 'screen-kicker', text: 'Pantalla ' }),
-        el('span', { text: screen.name }),
-      ]),
-      // El detalle va en el title: casi siempre alcanza con el estado, y el
-      // motivo del fallo solo interesa cuando algo anda mal.
-      el('span', { class: `conn-pill ${push.clase}`, title: push.detalle }, [
-        el('span', { class: 'conn-dot' }),
-        el('span', { text: push.texto }),
-      ]),
-    ]));
-
-    box.appendChild(el('div', { class: 'info-grid' }, [
-      infoTile('Videos', cantidad === 1 ? '1 asignado' : `${cantidad} asignados`),
-      infoTile('Última conexión', status.ultimaVez),
-      infoTile('App de la TV', status.version, status.versionDetalle),
-    ]));
-
     const desplegada = pantallasDesplegadas.has(screen.id);
     const chevron = el('span', { class: 'toggle-chevron-txt', text: desplegada ? '▾' : '▸' });
     const toggle = el('button', {
@@ -370,9 +343,8 @@ function renderScreens() {
         else pantallasDesplegadas.add(screen.id);
         renderScreens();
       },
-    }, [chevron, el('span', { text: desplegada ? 'Ocultar el orden de los videos' : 'Ver y ordenar los videos' })]);
-    // La cantidad ya está en la casilla «Videos»: sin videos no hay nada que desplegar.
-    if (cantidad > 0) box.appendChild(toggle);
+    }, [chevron, el('span', { text: cantidad === 1 ? '1 video asignado' : `${cantidad} videos asignados` })]);
+    box.appendChild(toggle);
 
     // Plegada, la lista directamente no se dibuja. Marcarla con [hidden] no
     // alcanzaría: .entity-list fija display:flex, y una regla de autor con
@@ -412,12 +384,6 @@ function renderScreens() {
         ]),
       );
     }
-
-    // Acciones poco frecuentes, al pie y separadas: no compiten con el estado.
-    box.appendChild(el('div', { class: 'screen-actions' }, [
-      el('button', { class: 'link-btn', onclick: () => pairExistingScreen(screen.id), text: 'Vincular TV' }),
-      el('button', { class: 'danger-btn', onclick: () => deleteScreen(screen.id), text: 'Eliminar pantalla' }),
-    ]));
 
     container.appendChild(box);
   });
