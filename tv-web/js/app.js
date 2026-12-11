@@ -407,6 +407,28 @@
     else if (key) ipKey(key);
   });
 
+  // ---------------------------------------------------------- pantalla completa
+  // Solo en el navegador (p. ej. el Browser de la TV): la app instalada ya
+  // abre a pantalla completa. El navegador solo la concede en respuesta a una
+  // pulsación, así que se pide en cada OK/clic mientras no se esté en ella.
+  function requestFullscreen() {
+    var doc = document;
+    if (doc.fullscreenElement || doc.webkitFullscreenElement) return;
+    var el = doc.documentElement;
+    var req = el.requestFullscreen || el.webkitRequestFullscreen || el.webkitRequestFullScreen;
+    if (!req) return;
+    try {
+      var p = req.call(el);
+      if (p && typeof p['catch'] === 'function') p['catch'](function () {});
+    } catch (err) { /* el navegador no lo permite: se sigue sin pantalla completa */ }
+  }
+  if (Platform.isBrowser) {
+    document.addEventListener('keydown', function (e) {
+      if (e.keyCode === Platform.KEYS.ENTER) requestFullscreen();
+    }, true);
+    document.addEventListener('mousedown', requestFullscreen, true);
+  }
+
   // ---------------------------------------------------------------- arranque
   Platform.registerKeys();
   Platform.keepScreenOn();
